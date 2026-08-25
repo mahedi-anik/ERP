@@ -1,0 +1,35 @@
+<div class="modal-header">
+    <h5 class="modal-title">Preview of {{ fileName }}</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+<div class="modal-body">
+    <!-- Interactive File Preview Section -->
+    <div class="preview-container">
+        <!-- For Image Files -->
+        <div *ngIf="fileType.startsWith('image/')">
+            <img [src]="safeFileStream" alt="file preview" class="preview-image img-fluid">
+        </div>
+
+        <!-- For Non-Image Files -->
+        <!-- PDF Files -->
+        <div *ngIf="fileType === 'application/pdf'" class="pdf-container">
+            <iframe [src]="safePdfSrc" class="preview-pdf w-100" style="height: 500px;"></iframe>
+        </div>
+
+        <!-- Word Files (DOC/DOCX) -->
+        <div *ngIf="fileType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || fileType === 'application/msword'">
+            <p class="unsupported-file-message">
+                Word document preview is not supported.
+                <a [href]="safeFileStream" download="{{ fileName }}" class="btn btn-primary btn-sm">Download file</a>
+            </p>
+        </div>
+
+        <!-- Other File Types -->
+        <p *ngIf="fileType !== 'application/pdf' && !fileType.startsWith('image/')" class="unsupported-file-message">
+            <span>Preview not available for this file type.</span>
+        </p>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">Close</button>
+</div>

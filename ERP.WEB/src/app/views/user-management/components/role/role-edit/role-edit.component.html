@@ -1,0 +1,52 @@
+<div class="card shadow-2">
+    <div class="card-header">
+        <h5 class="card-title">Role management</h5>
+        <h6 class="card-subtitle">{{ id && id.length > 0 ? 'Edit Role' : 'New Role' }}</h6>
+    </div>
+
+    <div class="card-body">
+        <div class="content p-fluid">
+            <form class="register-form" [formGroup]="form">
+                <app-dynamic-form
+                    [form]="form"
+                    [fields]="formFields"
+                    [updatedValues]="updatedValues"
+                ></app-dynamic-form>
+            </form>
+
+            <div class="mt-4">
+                <h6>Permissions</h6>
+                <p class="text-muted">Permission management table would go here (simplified for Bootstrap conversion)</p>
+                <!-- TODO: Implement Bootstrap table for permissions -->
+            </div>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        <div class="d-flex justify-content-end gap-3">
+            <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="close()"
+            >
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button
+                *ngIf="id === '' && hasFeaturePermission(moduleId + '/Add')"
+                type="button"
+                class="btn btn-primary"
+                (click)="onFormSubmit()"
+            >
+                <i class="fas fa-check"></i> Save
+            </button>
+            <button
+                *ngIf="id !== '' && hasFeaturePermission(moduleId + '/Edit')"
+                type="button"
+                class="btn btn-primary"
+                (click)="onFormSubmit()"
+            >
+                <i class="fas fa-check"></i> Save
+            </button>
+        </div>
+    </div>
+</div>

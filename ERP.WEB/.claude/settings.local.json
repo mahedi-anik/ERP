@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's|from '\\\\''..//../core/services/api.service'\\\\''|from '\\\\''@core/services/api.service'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/services/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from '\\\\''../../core/models/query-response'\\\\''|from '\\\\''@core/models/query-response'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/services/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from '\\\\''./uom'\\\\''|from '\\\\''../types/uom'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/services/uom-service.ts)",
+      "Bash(sed -i 's|from '\\\\''./product-brand'\\\\''|from '\\\\''../types/product-brand'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/services/product-brand-service.ts)",
+      "Bash(sed -i 's|from '\\\\''./product-category'\\\\''|from '\\\\''../types/product-category'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/services/product-category-service.ts)",
+      "Bash(sed -i 's|from '\\\\''../uom-service'\\\\''|from '\\\\''../../../services/uom-service'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/components/uom/uom-list/uom-list.ts)",
+      "Bash(sed -i 's|from '\\\\''../uom'\\\\''|from '\\\\''../../../types/uom'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/components/uom/uom-list/uom-list.ts)",
+      "Bash(sed -i 's|from '\\\\''../product-brand-service'\\\\''|from '\\\\''../../../services/product-brand-service'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/components/product-brand/product-brand-list/product-brand-list.ts)",
+      "Bash(sed -i 's|from '\\\\''../product-brand'\\\\''|from '\\\\''../../../types/product-brand'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/components/product-brand/product-brand-list/product-brand-list.ts)",
+      "Bash(sed -i 's|from '\\\\''../product-category-service'\\\\''|from '\\\\''../../../services/product-category-service'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/inventory-setup/components/product-category/product-category-list/product-category-list.ts)",
+      "Bash(cp '__TRACKED_VAR__/__TRACKED_VAR__/__TRACKED_VAR__-list/*' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/components/__TRACKED_VAR__/__TRACKED_VAR__-list/)",
+      "Bash(cp '__TRACKED_VAR__/__TRACKED_VAR__/__TRACKED_VAR__-view/*' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/components/__TRACKED_VAR__/__TRACKED_VAR__-view/)",
+      "Bash(sed -i 's|from \"../../core/models/base-search-option\"|from \"@core/models/base-search-option\"|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/types/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from \"../../core/models/baseEntity.model\"|from \"@core/models/baseEntity.model\"|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/types/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from '\\\\''..//../core/services/api.service'\\\\''|from '\\\\''@core/services/api.service'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/services/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from '\\\\''../../core/models/query-response'\\\\''|from '\\\\''@core/models/query-response'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/services/__TRACKED_VAR__.ts)",
+      "Bash(sed -i 's|from '\\\\''./customer-category'\\\\''|from '\\\\''../types/customer-category'\\\\''|g' D:/Local/AT-SMS/ERP/Inventory-Procurement/Inventory-procurement-web/src/app/views/crm/services/customer-category-service.ts)"
+    ]
+  }
+}

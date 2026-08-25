@@ -1,0 +1,88 @@
+<div class="container-fluid p-3">
+    <form #warehouseFormRef="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="branchId" class="form-label">Branch</label>
+                <select class="form-select" id="branchId" name="BranchId" [(ngModel)]="warehouseForm.BranchId"
+                    (change)="onBranchChange()" #branchId="ngModel" required>
+                    <option value="" disabled selected>Select an active branch</option>
+                    @for (branch of branches; track branch.Id) {
+                    <option [value]="branch.Id">{{ branch.BranchName }}</option>
+                    }
+                </select>
+                @if (branchId.invalid && branchId.touched) {
+                <div class="text-danger small mt-1">Please select a branch</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="warehouseName" class="form-label">Warehouse Name</label>
+                <input type="text" class="form-control" id="warehouseName" name="WarehouseName"
+                    [(ngModel)]="warehouseForm.WarehouseName" placeholder="Enter warehouse name"
+                    #warehouseName="ngModel" required>
+                @if (warehouseName.invalid && warehouseName.touched) {
+                <div class="text-danger small mt-1">Warehouse name is required</div>
+                }
+            </div>
+
+            <div class="col-md-6">
+                <label for="managerName" class="form-label">Manager Name</label>
+                <input type="text" class="form-control" id="managerName" name="ManagerName"
+                    [(ngModel)]="warehouseForm.ManagerName" placeholder="Enter manager name" #managerName="ngModel"
+                    required>
+                @if (managerName.invalid && managerName.touched) {
+                <div class="text-danger small mt-1">Manager name is required</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="contactNumber" class="form-label">Contact Number</label>
+                <input type="tel" class="form-control" id="contactNumber" name="ContactNumber"
+                    [(ngModel)]="warehouseForm.ContactNumber" placeholder="Enter phone number" #contactNumber="ngModel"
+                    required>
+                @if (contactNumber.invalid && contactNumber.touched) {
+                <div class="text-danger small mt-1">Contact number is required</div>
+                }
+            </div>
+
+            <div class="col-md-6">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" class="form-control" id="location" name="Location"
+                    [(ngModel)]="warehouseForm.Location" placeholder="Enter location" #location="ngModel" required>
+                @if (location.invalid && location.touched) {
+                <div class="text-danger small mt-1">Location is required</div>
+                }
+            </div>
+
+            <!-- Status radio buttons inline -->
+            <div class="col-md-6">
+                <label class="form-label me-3 d-block">Status:</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                        [(ngModel)]="warehouseForm.IsActive" [value]="true" />
+                    <label class="form-check-label" for="activeRadio" [class.fw-bold]="warehouseForm.IsActive === true"
+                        [class.text-success]="warehouseForm.IsActive === true">
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                        [(ngModel)]="warehouseForm.IsActive" [value]="false" />
+                    <label class="form-check-label" for="inactiveRadio"
+                        [class.fw-bold]="warehouseForm.IsActive === false"
+                        [class.text-danger]="warehouseForm.IsActive === false">
+                        Inactive
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer mt-4 px-0 pb-0">
+            <button type="button" class="btn btn-light" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!warehouseFormRef.valid">
+                {{ isEditMode ? 'Update Warehouse' : 'Add New Warehouse' }}
+            </button>
+        </div>
+    </form>
+</div>

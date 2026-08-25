@@ -1,0 +1,438 @@
+.pdf-viewer-container {
+    position: relative;
+    background-color: #f5f5f5;
+    
+    .pdf-controls {
+        background-color: #f8f9fa;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        
+        .btn-group {
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                transition: all 0.2s ease;
+                
+                &:hover {
+                    transform: translateY(-1px);
+                }
+                
+                &:active {
+                    transform: translateY(0);
+                }
+            }
+        }
+        
+        input[type="number"] {
+            width: 70px;
+            text-align: center;
+            
+            &:focus {
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+            }
+        }
+        
+        .badge {
+            font-size: 0.875rem;
+            padding: 0.35rem 0.65rem;
+        }
+    }
+    
+    .pdf-content {
+        background-color: #e9ecef;
+        min-height: calc(80vh - 120px);
+        
+        ::ng-deep {
+            pdf-viewer {
+                .ng2-pdf-viewer-container {
+                    background-color: #e9ecef;
+                    padding: 20px;
+                    
+                    canvas {
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+                        margin: 0 auto;
+                        display: block;
+                        border-radius: 4px;
+                        transition: box-shadow 0.3s ease;
+                        
+                        &:hover {
+                            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+                        }
+                    }
+                    
+                    // Loading spinner styles
+                    .pdf-viewer-loading {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        z-index: 100;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Modal Styles
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-bottom: none;
+    
+    .modal-title {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        
+        ng-icon {
+            font-size: 1.5rem;
+        }
+    }
+    
+    .btn-close {
+        filter: brightness(0) invert(1);
+        opacity: 0.8;
+        transition: opacity 0.2s ease;
+        
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
+
+.modal-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+    
+    .btn {
+        padding: 0.5rem 1.25rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            transform: translateY(-1px);
+        }
+        
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Preview Message Styles
+.preview-message {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    .preview-icon-wrapper {
+        animation: fadeInUp 0.5s ease;
+        
+        ng-icon {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+            
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+    }
+    
+    h4 {
+        color: #2c3e50;
+        font-weight: 600;
+        animation: fadeInUp 0.5s ease 0.1s both;
+    }
+    
+    p {
+        animation: fadeInUp 0.5s ease 0.2s both;
+    }
+    
+    .report-info {
+        animation: fadeInUp 0.5s ease 0.3s both;
+        max-width: 500px;
+        width: 100%;
+        
+        small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .fw-bold {
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+    }
+}
+
+// Animations
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Card Styles
+.card {
+    border: none;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+
+// Form Styles
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    
+    .text-danger {
+        font-size: 1rem;
+    }
+}
+
+.form-select, .form-control {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+    
+    &:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    &:hover {
+        border-color: #adb5bd;
+    }
+}
+
+// Button Styles
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+    
+    &-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        &:active {
+            transform: translateY(0);
+        }
+        
+        &:disabled {
+            opacity: 0.6;
+            transform: none;
+        }
+    }
+    
+    &-success {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        border: none;
+        color: #2c3e50;
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(132, 250, 176, 0.4);
+        }
+        
+        &:active {
+            transform: translateY(0);
+        }
+    }
+    
+    &-outline-secondary {
+        &:hover {
+            transform: translateY(-1px);
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Loading Spinner
+.spinner-border {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+// Error State
+.border-danger {
+    border-color: #dc3545 !important;
+    
+    .text-danger {
+        color: #dc3545 !important;
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    .pdf-viewer-container {
+        .pdf-controls {
+            .btn-group {
+                margin-bottom: 0.5rem;
+            }
+            
+            .d-inline-block {
+                margin-top: 0.5rem;
+            }
+        }
+    }
+    
+    .preview-message {
+        padding: 2rem !important;
+        
+        .report-info {
+            .row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    }
+    
+    .card-body {
+        padding: 1rem !important;
+    }
+}
+
+// Scrollbar Styling
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+    
+    &:hover {
+        background: #555;
+    }
+}
+
+// Modal Body Scroll
+.modal-body {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+}
+
+// Loading Animation for PDF
+.pdf-viewer-container {
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        display: none;
+        z-index: 1000;
+    }
+    
+    &.loading::before {
+        display: block;
+    }
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+// Tooltip Styles (if needed)
+[data-tooltip] {
+    position: relative;
+    cursor: pointer;
+    
+    &::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 8px;
+        background-color: rgba(0, 0, 0, 0.8);
+        color: white;
+        font-size: 12px;
+        border-radius: 4px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 1000;
+    }
+    
+    &:hover::before {
+        opacity: 1;
+    }
+}
+
+// Print Styles
+@media print {
+    .pdf-controls,
+    .modal-footer,
+    .btn-close {
+        display: none !important;
+    }
+    
+    .pdf-viewer-container {
+        .pdf-content {
+            background-color: white;
+        }
+    }
+}

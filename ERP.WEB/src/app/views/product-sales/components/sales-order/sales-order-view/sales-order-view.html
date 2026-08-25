@@ -1,0 +1,446 @@
+<div class="container-fluid">
+    <app-page-title
+        [title]="isCreateMode ? 'Create Sales Order' : (isEditMode ? 'Edit Sales Order' : 'Sales Order Details')"
+        subTitle="Sales Orders" />
+
+    <div class="row">
+        <div class="col-xxl-12">
+            <div class="row">
+                <div class="col-xl-9">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <form [formGroup]="salesOrderForm">
+                                <!-- Header Section -->
+                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-3 mb-3">
+                                            @if (isViewMode) {
+                                            <h4 class="mb-0">Sales Order #{{ salesOrderForm.get('invoiceNo')?.value }}
+                                            </h4>
+                                            } @else {
+                                            <h4 class="mb-0">{{ isCreateMode ? 'New Sales Order' : 'Edit Sales Order #'
+                                                + salesOrderForm.get('invoiceNo')?.value }}</h4>
+                                            }
+                                        </div>
+
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Order Date</label>
+                                                @if (isViewMode) {
+                                                <p class="form-control-plaintext">{{
+                                                    salesOrderForm.get('orderDate')?.value | date:'fullDate' }}</p>
+                                                } @else {
+                                                <input type="text" class="form-control" formControlName="orderDate"
+                                                    mwlFlatpickr placeholder="Select Date">
+                                                @if (salesOrderForm.get('orderDate')?.invalid &&
+                                                salesOrderForm.get('orderDate')?.touched) {
+                                                <div class="text-danger small mt-1">Order date is required</div>
+                                                }
+                                                }
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Last Payment Date</label>
+                                                @if (isViewMode) {
+                                                <p class="form-control-plaintext">{{
+                                                    salesOrderForm.get('lastPaymentDate')?.value | date:'fullDate' }}
+                                                </p>
+                                                } @else {
+                                                <input type="text" class="form-control"
+                                                    formControlName="lastPaymentDate" mwlFlatpickr
+                                                    placeholder="Select Date">
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-end">
+                                        @if (salesOrderForm.get('invoiceNo')?.value || !isViewMode) {
+                                        <div>
+                                            <label class="form-label fw-semibold">Invoice No</label>
+                                            @if (isViewMode) {
+                                            <p class="form-control-plaintext">{{ salesOrderForm.get('invoiceNo')?.value
+                                                || 'N/A' }}</p>
+                                            } @else {
+                                            <input type="text" class="form-control" formControlName="invoiceNo"
+                                                placeholder="Enter invoice number">
+                                            }
+                                        </div>
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- Customer and Location Info -->
+                                <div class="row mb-4">
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 bg-light bg-opacity-10">
+                                            <h6 class="text-uppercase fs-xxs fw-semibold mb-2">Customer</h6>
+                                            @if (isViewMode) {
+                                            @if (salesOrderForm.get('customerName')?.value) {
+                                            <h5 class="mb-1">{{ salesOrderForm.get('customerName')?.value }}</h5>
+                                            } @else {
+                                            <p class="text-muted mb-0">No customer information</p>
+                                            }
+                                            } @else {
+                                            <select class="form-select" formControlName="customerId">
+                                                <option value="">Select Customer</option>
+                                                @for (customer of customers; track customer.Id) {
+                                                <option [value]="customer.Id">{{ customer.CustomerName }}</option>
+                                                }
+                                            </select>
+                                            @if (salesOrderForm.get('customerId')?.invalid &&
+                                            salesOrderForm.get('customerId')?.touched) {
+                                            <div class="text-danger small mt-1">Customer is required</div>
+                                            }
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 bg-light bg-opacity-10">
+                                            <h6 class="text-uppercase fs-xxs fw-semibold mb-2">Branch</h6>
+                                            @if (isViewMode) {
+                                            @if (salesOrderForm.get('branchName')?.value) {
+                                            <h5 class="mb-1">{{ salesOrderForm.get('branchName')?.value }}</h5>
+                                            } @else {
+                                            <p class="text-muted mb-0">No branch information</p>
+                                            }
+                                            } @else {
+                                            <select class="form-select" formControlName="branchId"
+                                                (change)="onBranchChange()">
+                                                <option value="">Select Branch</option>
+                                                @for (branch of branches; track branch.Id) {
+                                                <option [value]="branch.Id">{{ branch.BranchName }}</option>
+                                                }
+                                            </select>
+                                            @if (salesOrderForm.get('branchId')?.invalid &&
+                                            salesOrderForm.get('branchId')?.touched) {
+                                            <div class="text-danger small mt-1">Branch is required</div>
+                                            }
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 bg-light bg-opacity-10">
+                                            <h6 class="text-uppercase fs-xxs fw-semibold mb-2">Sales Person</h6>
+                                            @if (isViewMode) {
+                                            @if (salesOrderForm.get('employeeName')?.value) {
+                                            <h5 class="mb-1">{{ salesOrderForm.get('employeeName')?.value }}</h5>
+                                            } @else {
+                                            <p class="text-muted mb-0">No salesman information</p>
+                                            }
+                                            } @else {
+                                            <select class="form-select" formControlName="employeeId">
+                                                <option value="">Select Sales Person</option>
+                                                @for (employee of employees; track employee.Id) {
+                                                <option [value]="employee.Id">{{ employee.EmployeeName }}</option>
+                                                }
+                                            </select>
+                                            @if (salesOrderForm.get('employeeId')?.invalid &&
+                                            salesOrderForm.get('employeeId')?.touched) {
+                                            <div class="text-danger small mt-1">Sales Person is required</div>
+                                            }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Items Table -->
+                                <div class="table-responsive mt-4">
+                                    <h6 class="fw-semibold mb-3">Order Items</h6>
+                                    <table class="table table-bordered table-nowrap align-middle">
+                                        <thead class="bg-light bg-opacity-25">
+                                            <tr class="text-uppercase fs-xxs">
+                                                <th>#</th>
+                                                <th>Product</th>
+                                                <th>Available Stock</th>
+                                                <th class="text-end">Qty</th>
+                                                <th class="text-end">Price</th>
+                                                <th class="text-end">VAT</th>
+                                                <th class="text-end">Discount (%)</th>
+                                                <th class="text-end">Total</th>
+                                                @if (!isViewMode) {
+                                                <th class="text-center">Action</th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody formArrayName="items">
+                                            @if (items.length > 0) {
+                                            @for (item of items.controls; track $index; let i = $index) {
+                                            <tr [formGroupName]="i">
+                                                <td>{{ i + 1 }}</td>
+                                                <td>
+                                                    @if (isViewMode) {
+                                                    <div>
+                                                        <h6 class="mb-0">{{ item.get('productName')?.value }}</h6>
+                                                    </div>
+                                                    } @else {
+                                                    <select class="form-select" formControlName="productId"
+                                                        (change)="onProductSelect(i)">
+                                                        <option value="">Select Product</option>
+                                                        @for (product of products; track product.Id) {
+                                                        <option [value]="product.Id">{{ product.ProductName }}</option>
+                                                        }
+                                                    </select>
+                                                    @if (item.get('productId')?.invalid &&
+                                                    item.get('productId')?.touched) {
+                                                    <div class="text-danger small mt-1">Product is required</div>
+                                                    }
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @if (isViewMode) {
+                                                    {{ item.get('warehouseName')?.value }}
+                                                    } @else {
+                                                    @if (isLoadingStock && currentLoadingIndex === i) {
+                                                    <span class="text-warning">
+                                                        <ng-icon name="tablerLoader" class="spin me-1"></ng-icon>
+                                                        Loading stock...
+                                                    </span>
+                                                    } @else {
+                                                    <select class="form-select" formControlName="warehouseId"
+                                                        (change)="onWarehouseSelect(i)"
+                                                        [disabled]="!item.get('productId')?.value || (itemWarehouseOptions[i] && itemWarehouseOptions[i].length === 0)">
+                                                        <option value="">Select Warehouse</option>
+                                                        @for (warehouse of itemWarehouseOptions[i] || []; track
+                                                        warehouse.WarehouseId) {
+                                                        <option [value]="warehouse.WarehouseId"
+                                                            [selected]="warehouse.WarehouseId === item.get('warehouseId')?.value">
+                                                            {{ warehouse.WarehouseName }} ({{
+                                                            warehouse.AvailableQuantity }} Pcs)
+                                                            @if (warehouse.SupplierName) {
+                                                            - {{ warehouse.SupplierName }}
+                                                            }
+                                                        </option>
+                                                        }
+                                                    </select>
+                                                    @if (item.get('warehouseId')?.invalid &&
+                                                    item.get('warehouseId')?.touched) {
+                                                    <div class="text-danger small mt-1">Warehouse is required</div>
+                                                    }
+                                                    @if (item.get('productId')?.value && (!itemWarehouseOptions[i] ||
+                                                    itemWarehouseOptions[i].length === 0) && !isLoadingStock) {
+                                                    <div class="text-warning small mt-1">No stock available</div>
+                                                    }
+                                                    }
+                                                    }
+                                                </td>
+                                                <td class="text-end" style="width: 100px;">
+                                                    @if (isViewMode) {
+                                                    {{ item.get('quantity')?.value }}
+                                                    } @else {
+                                                    <input type="number" class="form-control text-end"
+                                                        formControlName="quantity" (input)="calculateItemTotal(i)"
+                                                        min="1" [attr.max]="item.get('maxQuantity')?.value"
+                                                        [readonly]="!item.get('warehouseId')?.value">
+                                                    @if (item.get('quantity')?.invalid && item.get('quantity')?.touched)
+                                                    {
+                                                    <div class="text-danger small mt-1">Valid quantity required</div>
+                                                    }
+                                                    @if (item.get('quantity')?.value > item.get('maxQuantity')?.value) {
+                                                    <div class="text-danger small mt-1">
+                                                        Only {{ item.get('maxQuantity')?.value }} available
+                                                    </div>
+                                                    }
+                                                    }
+                                                </td>
+                                                <td class="text-end" style="width: 100px;">
+                                                    @if (isViewMode) {
+                                                    {{ currency }}{{ item.get('unitPrice')?.value?.toFixed(2) }}
+                                                    } @else {
+                                                    <input type="number" class="form-control text-end"
+                                                        formControlName="unitPrice" (input)="calculateItemTotal(i)"
+                                                        min="0" step="0.01">
+                                                    @if (item.get('unitPrice')?.invalid &&
+                                                    item.get('unitPrice')?.touched) {
+                                                    <div class="text-danger small mt-1">Valid price required</div>
+                                                    }
+                                                    }
+                                                </td>
+                                                <td class="text-end" style="width: 100px;">
+                                                    @if (isViewMode) {
+                                                    {{ currency }}{{ item.get('unitVAT')?.value?.toFixed(2) }}
+                                                    } @else {
+                                                    <input type="number" class="form-control text-end"
+                                                        formControlName="unitVAT" (input)="calculateItemTotal(i)"
+                                                        min="0" step="0.01">
+                                                    }
+                                                </td>
+                                                <td class="text-end" style="width: 100px;">
+                                                    @if (isViewMode) {
+                                                    {{ item.get('discount')?.value }}%
+                                                    } @else {
+                                                    <input type="number" class="form-control text-end"
+                                                        formControlName="discount" (input)="calculateItemTotal(i)"
+                                                        min="0" max="100" step="0.01">
+                                                    }
+                                                </td>
+                                                <td class="text-end fw-semibold" style="width: 120px;">
+                                                    {{ currency }}{{ item.get('totalPrice')?.value?.toFixed(2) }}
+                                                </td>
+                                                @if (!isViewMode) {
+                                                <td class="text-center" style="width: 50px;">
+                                                    <button type="button" class="btn btn-sm btn-danger"
+                                                        (click)="removeItem(i)" [disabled]="items.length === 1">
+                                                        <ng-icon name="tablerTrash" />
+                                                    </button>
+                                                </td>
+                                                }
+                                            </tr>
+                                            }
+                                            } @else {
+                                            <tr>
+                                                <td [colSpan]="isViewMode ? 8 : 9" class="text-center text-muted py-3">
+                                                    No items in this sales order.
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+                                        <tfoot class="bg-light bg-opacity-25">
+                                            <tr>
+                                                <td [colSpan]="isViewMode ? 6 : 7" class="text-end fw-semibold">
+                                                    Subtotal:</td>
+                                                <td class="text-end fw-semibold">{{ currency }}{{
+                                                    formatAmount(calculateSubtotal()) }}</td>
+                                                @if (!isViewMode) {
+                                                <td></td>
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td [colSpan]="isViewMode ? 6 : 7" class="text-end fw-semibold">Total
+                                                    VAT:</td>
+                                                <td class="text-end fw-semibold">{{ currency }}{{
+                                                    formatAmount(calculateTotalVAT()) }}</td>
+                                                @if (!isViewMode) {
+                                                <td></td>
+                                                }
+                                            </tr>
+                                            <tr>
+                                                <td [colSpan]="isViewMode ? 6 : 7" class="text-end fw-semibold">Total
+                                                    Discount:</td>
+                                                <td class="text-end fw-semibold">{{ currency }}{{
+                                                    formatAmount(calculateTotalDiscount()) }}</td>
+                                                @if (!isViewMode) {
+                                                <td></td>
+                                                }
+                                            </tr>
+                                            <tr class="border-top">
+                                                <td [colSpan]="isViewMode ? 6 : 7" class="text-end fw-bold fs-5">Grand
+                                                    Total:</td>
+                                                <td class="text-end fw-bold fs-5">{{ currency }}{{
+                                                    formatAmount(salesOrderForm.get('totalAmount')?.value) }}</td>
+                                                @if (!isViewMode) {
+                                                <td></td>
+                                                }
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+
+                                    @if (!isViewMode) {
+                                    <button type="button" class="btn btn-primary mt-2" (click)="addItem()">
+                                        <span class="d-flex align-items-center">
+                                            <ng-icon name="tablerPlus" class="me-1" />
+                                            Add Item
+                                        </span>
+                                    </button>
+                                    }
+                                </div>
+
+                                <!-- Payment Section -->
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3 bg-light bg-opacity-10">
+                                            <h6 class="fw-semibold mb-3">Payment Information</h6>
+                                            <div class="mb-3">
+                                                <label class="form-label fw-semibold">Amount Paid</label>
+                                                @if (isViewMode) {
+                                                <p class="form-control-plaintext">{{ currency }}{{
+                                                    salesOrderForm.get('amountPaid')?.value?.toFixed(2) }}</p>
+                                                } @else {
+                                                <input type="number" class="form-control" formControlName="amountPaid"
+                                                    (input)="updateBalance()" min="0" step="0.01">
+                                                @if (salesOrderForm.get('amountPaid')?.errors?.['exceededTotal']) {
+                                                <div class="text-danger small mt-1">Amount paid cannot exceed grand
+                                                    total</div>
+                                                }
+                                                }
+                                            </div>
+                                            <div>
+                                                <label class="form-label fw-semibold">Balance Due</label>
+                                                <p class="form-control-plaintext fw-bold text-danger">{{ currency }}{{
+                                                    calculateBalanceDue() }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Notes -->
+                                <div class="mt-4">
+                                    <label class="form-label fw-semibold">Additional Notes</label>
+                                    @if (isViewMode) {
+                                    <p class="form-control-plaintext">{{ salesOrderForm.get('notes')?.value || 'No
+                                        notes' }}</p>
+                                    } @else {
+                                    <textarea class="form-control" formControlName="notes" rows="3"
+                                        placeholder="Enter any additional notes..."></textarea>
+                                    }
+                                </div>
+
+                                @if (isViewMode && salesOrderForm.get('transactionVoucherId')?.value) {
+                                <div class="mt-4">
+                                    <p class="text-muted mb-0">
+                                        <strong>Transaction Voucher:</strong> {{
+                                        salesOrderForm.get('transactionVoucherId')?.value }}
+                                    </p>
+                                </div>
+                                }
+                            </form>
+                        </div>
+
+                        @if (!isViewMode) {
+                        <div class="card-footer bg-transparent border-0 py-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-light" (click)="cancelEdit()">Cancel</button>
+                                <button type="button" class="btn btn-primary" (click)="saveSalesOrder()"
+                                    [disabled]="salesOrderForm.invalid">
+                                    {{ isCreateMode ? 'Create' : 'Update' }} Sales Order
+                                </button>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Sidebar Actions -->
+                <div class="col-xl-3 d-print-none">
+                    <div class="card card-top-sticky">
+                        <div class="card-body">
+                            <div class="justify-content-center d-flex flex-column gap-2">
+                                <a [routerLink]="['/sales-order']" class="btn btn-light">
+                                    <ng-icon name="tablerArrowLeft" class="me-1"></ng-icon>
+                                    Back to List
+                                </a>
+
+                                @if (isViewMode) {
+                                <a [routerLink]="['/sales-order', salesOrderForm.get('id')?.value, 'edit']"
+                                    class="btn btn-primary">
+                                    <ng-icon name="tablerEdit" class="me-1"></ng-icon>
+                                    Edit
+                                </a>
+                                <a href="javascript:void(0)" class="btn btn-light" (click)="printSalesOrder()">
+                                    <ng-icon name="tablerPrinter" class="me-1"></ng-icon>
+                                    Print
+                                </a>
+                                <button class="btn btn-success" (click)="downloadPDF()">
+                                    <ng-icon name="tablerFileDownload" class="me-1"></ng-icon>
+                                    Download PDF
+                                </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

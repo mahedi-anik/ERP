@@ -1,0 +1,53 @@
+﻿using AutoMapper;
+using Base.Application.DTOs.Responses;
+using Base.Application.Extensions;
+using Base.Application.Providers.Interfaces;
+using Base.Domain.Entities.HRM;
+using InventoryManagement.Application.DTOs.Response;
+using InventoryManagement.Application.Repositories.Interfaces;
+using MediatR;
+using Microsoft.Extensions.Logging;
+
+namespace InventoryManagement.Application.Commands.Designations;
+
+public class UpdateDesignationHandler(
+    ILogger<UpdateDesignationHandler> logger,
+    UpdateDesignationValidator validator,
+    IDesignationRepository repository,
+    IAuthenticationContextProvider authenticationContextProvider,
+    IMapper mapper
+) : IRequestHandler<UpdateDesignationCommand, ServiceResponse>
+{
+
+    #region Methods
+    public async Task<ServiceResponse> Handle(
+        UpdateDesignationCommand command,
+        CancellationToken cancellationToken
+    )
+    {
+        try
+        {
+            var validationResult = await validator.ValidateAsync(command, cancellationToken);
+            validationResult.EnsureValidation();
+            var authCtx = authenticationContextProvider.GetAuthenticationContext();
+
+            var designation = mapper.Map<Designation>(
+                command
+            );
+
+            var result = await repository.UpdateDesignation(designation);
+            var designationResponse = mapper.Map<DesignationResponse>(result);
+
+            return ServiceResponse.BuildSuccessResponse(
+                designationResponse,
+                authCtx.RequestUri
+            );
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, ex.Message);
+            return ServiceResponse.BuildErrorResponse(ex.Message);
+        }
+    }
+    #endregion
+}

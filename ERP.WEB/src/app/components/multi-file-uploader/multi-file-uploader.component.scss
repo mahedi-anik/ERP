@@ -1,0 +1,51 @@
+.file-upload-container {
+    max-width: 600px;
+    margin: auto;
+
+    .file-upload-drop-area {
+        border: 2px dashed #ccc;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+
+        label {
+            display: block;
+        }
+
+        input {
+            display: none;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .file-item {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .file-name {
+            flex-grow: 1;
+            min-width: 0;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #45a049;
+            }
+        }
+    }
+}

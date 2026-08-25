@@ -1,0 +1,21 @@
+<div class="file-upload-container">
+    <div class="file-upload-drop-area" (drop)="onDrop($event)"
+         (dragover)="onDragOver($event)">
+        <label for="fileInput">
+            <p>Drag & Drop files here or click to select</p>
+            <input type="file" id="fileInput" multiple
+                   (change)="onFileSelected($event)" />
+        </label>
+    </div>
+    <div *ngFor="let file of uploadedFiles" class="file-item">
+        <span class="file-name">
+            {{file.FileName}}
+        </span>
+        <button pButton (click)="openPreview(file)" icon="pi pi-eye">
+        </button>&nbsp;
+        <button pButton (click)="downloadFile(file)" icon="pi pi-cloud-download">
+        </button>&nbsp;
+        <button pButton (click)="removeFile(file)" icon="pi pi-trash">
+        </button>
+    </div>
+</div>

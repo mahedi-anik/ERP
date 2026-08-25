@@ -1,0 +1,22 @@
+<div *ngIf="wfActions && wfActions.length > 0">
+    <ng-container *ngFor="let wfAction of wfActions" ktPortletTools>
+        <!-- <button class="actionButton" mat-raised-button color="primary" (click)="actionClicked(wfAction)">
+			{{ wfAction.Name }}
+		</button> -->
+        <p-button icon="pi pi-check" [style]="{ 'margin-right': '.5em' }" label="{{wfAction.Name}}"
+            (click)="actionClicked(wfAction)">
+        </p-button>
+        <!-- <p-button
+                *ngIf="showAddButton$ | async"
+                label="Save"
+                icon="pi pi-check"
+                (click)="onFormSubmit()"
+            ></p-button>
+            <p-button
+                *ngIf="showEditButton$ | async"
+                label="Save"
+                icon="pi pi-check"
+                (click)="onFormSubmit()"
+            ></p-button> -->
+    </ng-container>
+</div>

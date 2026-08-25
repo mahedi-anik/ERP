@@ -1,0 +1,126 @@
+<div *ngIf="!isLoading">
+    <form [formGroup]="form">
+        <div *ngIf="field">
+            <label *ngIf="field.type !== 'button' && field.type !== 'label'" [for]="field.name">{{ field.label
+                }}</label>
+
+            <ng-container [ngSwitch]="field.type">
+                <h2 *ngSwitchCase="'label'">{{ field.label }}</h2>
+
+                <!-- button Input Control -->
+                <button *ngSwitchCase="'button'" class="btn btn-success" (click)="field.handleClick!()">{{ field.label
+                    }}</button>
+
+                <!-- Text Input Control -->
+                <input *ngSwitchCase="'text'" class="form-control" type="text" [id]="field.name"
+                    [formControlName]="field.name" [placeholder]="field.placeholder" [readonly]="field.readonly" />
+
+                <!-- Textarea Field -->
+                <textarea *ngSwitchCase="'textarea'" class="form-control" [id]="field.name"
+                    [formControlName]="field.name" [placeholder]="field.placeholder">
+                </textarea>
+
+                <!-- Number Input Control -->
+                <input *ngSwitchCase="'number'" class="form-control" type="number" [id]="field.name"
+                    [formControlName]="field.name" [placeholder]="field.placeholder" />
+
+                <!-- Date picker Input Control -->
+                <utc-date-picker *ngSwitchCase="'date'" [showIcon]="true" [placeholder]="field.placeholder"
+                    [formControlName]="field.name" />
+
+                <!-- Email Input Control -->
+                <input *ngSwitchCase="'email'" class="form-control" type="email" [id]="field.name"
+                    [formControlName]="field.name" [placeholder]="field.placeholder" />
+
+                <!-- password Input Control -->
+                <div class="password-container" *ngSwitchCase="'password'">
+                    <input [type]="
+                            field.isPasswordVisible ? 'text' : 'password'
+                        " class="form-control" [formControlName]="field.name" [placeholder]="field.placeholder" />
+                    <button type="button" class="toggle-password" (click)="togglePasswordVisibility(field)">
+                        <i class="bi" [ngClass]="
+                                field.isPasswordVisible
+                                    ? 'bi-eye-slash'
+                                    : 'bi-eye'
+                            "></i>
+                    </button>
+                </div>
+
+                <!-- checkbox Input Control -->
+                <input *ngSwitchCase="'checkbox'" type="checkbox" class="form-check-input"
+                    [formControlName]="field.name" />
+
+                <!-- Dropdown Input Control -->
+                <select *ngSwitchCase="'dropdown'" class="form-select" [formControlName]="field.name">
+                    <option *ngFor="let option of field.options" [value]="option.value">{{ option.name }}</option>
+                </select>
+
+                <!-- AutoComplete Input Control -->
+                <app-auto-complete *ngSwitchCase="'autoComplete'" [formControlName]="field.name"
+                    [suggestions$]="field.lazyOptions$" [optionsMethod]="field.loadOptions" />
+
+                <!-- ListBox Input Control -->
+                <select *ngSwitchCase="'ListBox'" class="form-select" multiple [formControlName]="field.name">
+                    <option *ngFor="let option of field.lazyOptions$ | async" [value]="option.value">{{ option.name }}
+                    </option>
+                </select>
+
+                <!-- File Input -->
+                <div *ngSwitchCase="'file'">
+                    <input type="file" class="form-control" [attr.id]="field.name" [attr.accept]="field.accept"
+                        (change)="handleFileInput($event, field.name)" />
+                </div>
+
+                <!-- Image Uploader -->
+                <image-uploader *ngSwitchCase="'image-uploader'" placeholder="Select Profile Image" accept="image/*"
+                    [formControlName]="field.name">
+                </image-uploader>
+
+                <!-- Passport Image Input -->
+                <div class="passport-photo-upload" *ngSwitchCase="'passport-image-uploader'">
+                    <input type="file" class="form-control" (change)="handleFileInput($event, field.name)"
+                        [attr.id]="field.name" [attr.accept]="field.accept" />
+                    <div class="preview">
+                        <img [src]="form.get(field.name)?.value" alt="" />
+                    </div>
+                </div>
+
+                <!-- Multi file Uploader -->
+                <multi-file-uploader *ngSwitchCase="'multi-file-uploader'" placeholder="Select Profile Image"
+                    [attr.accept]="field.accept" [formControlName]="field.name">
+                </multi-file-uploader>
+
+                <!-- Table Input Control -->
+                <!-- <table class="table" *ngSwitchCase="'Table'">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let col of cols">{{ col.header }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let user of roleList">
+                            <td *ngFor="let col of cols">
+                                <ng-container *ngIf="col.type !== 'action'">
+                                    {{ user[col.field] }}
+                                </ng-container>
+                                <ng-container *ngIf="col.type === 'action'">
+                                    <button *ngFor="let action of col.actions" class="btn btn-sm" [class]="action.class" (click)="action.click(user)">
+                                        <i [class]="action.icon"></i>
+                                    </button>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table> -->
+            </ng-container>
+
+            <!-- Validation Message -->
+            <small *ngIf="
+                    form.get(field.name)?.touched &&
+                    form.get(field.name)?.invalid
+                " class="text-danger">
+                {{ field.label }} is required.
+            </small>
+        </div>
+    </form>
+</div>

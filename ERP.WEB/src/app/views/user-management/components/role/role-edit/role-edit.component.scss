@@ -1,0 +1,50 @@
+.example-card {
+    max-width: 150px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+}
+
+.header-title {
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.header-toolbar button {
+    margin-left: 0.5rem;
+}
+
+.header-divider {
+    margin: 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+.card-container {
+    height: 100vh; /* Full window height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-content {
+    padding: 1rem;
+    font-weight: bold;
+}
+.card-content {
+    flex-grow: 1; /* Makes content area grow to fill available space */
+    overflow-y: auto; /* Allows content scrolling */
+    padding: 1rem;
+}
+p-card ng-template[footer] {
+    position: sticky;
+    bottom: 0;
+    padding: 1rem;
+    background-color: white;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}

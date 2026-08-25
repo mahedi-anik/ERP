@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CrystalReports.Engine" Version="13.0.4003" />
+    <PackageReference Include="CrystalReports.Shared" Version="13.0.4003" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Base.DataAccess.ADO.NetFramework\Base.DataAccess.ADO.NetFramework.csproj" />
+  </ItemGroup>
+
+</Project>

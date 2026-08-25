@@ -1,0 +1,157 @@
+<!--<div class="grid">-->
+<div class="col-12">
+    <!-- <div class="card px-6 py-6"> -->
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="start">
+            <!-- <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                  <h5 class="m-0">Manage Account</h5>
+              </div>  -->
+            <form class="register-form m-4" [formGroup]="form">
+                <app-dynamic-form
+                    [form]="form"
+                    [fields]="fieldConfig"
+                    [updatedValues]="updatedValues"
+                ></app-dynamic-form>
+            </form>
+        </ng-template>
+
+        <!-- pTemplate="right" -->
+        <ng-template pTemplate="end" style="padding: 1rem">
+            <!-- <form class="register-form m-4" [formGroup]="form">
+                <app-dynamic-form
+                    [form]="form"
+                    [fields]="fieldConfig"
+                    [updatedValues]="updatedValues"
+                ></app-dynamic-form>
+            </form> -->
+            <button
+                style="margin: 20px 10px 10px 10px"
+                pButton
+                pRipple
+                label="Refresh"
+                icon="pi pi-plus"
+                class="p-button-success"
+                (click)="fetchData()"
+            ></button>
+        </ng-template>
+    </p-toolbar>
+
+    <!-- [selectionMode]="multiSelect ? 'multiple' : 'single'"
+       -->
+    <p-table
+        #dt
+        [value]="data"
+        [columns]="tableConfig"
+        responsiveLayout="scroll"
+        [rows]="10"
+        [paginator]="true"
+        [(selection)]="selectedItems"
+    >
+        <!-- Table Header -->
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 4rem"><p-tableHeaderCheckbox /></th>
+                <th
+                    *ngFor="let col of tableConfig"
+                    [pSortableColumn]="col.sortable ? col.field : null"
+                    [ngStyle]="{ width: col.width }"
+                >
+                    {{ col.header }}
+                    <p-sortIcon
+                        *ngIf="col.sortable"
+                        [field]="col.field"
+                    ></p-sortIcon>
+                </th>
+            </tr>
+        </ng-template>
+
+        <!-- Table Body -->
+        <ng-template pTemplate="body" let-row>
+            <tr>
+                <td>
+                    <p-tableCheckbox [value]="row" />
+                </td>
+                <td
+                    *ngFor="let col of tableConfig"
+                    [ngStyle]="{ width: col.width }"
+                    [style.text-align]="
+                        col.type === 'number' || col.type === 'date'
+                            ? 'center'
+                            : 'left'
+                    "
+                >
+                    <ng-container [ngSwitch]="col.type">
+                        <!-- Default Field Rendering -->
+                        <span *ngSwitchDefault>
+                            {{
+                                col.valuePipe
+                                    ? col.valuePipe(row)
+                                    : row[col.field]
+                            }}
+                        </span>
+
+                        <!-- Number Field Rendering -->
+                        <span *ngSwitchCase="'number'">
+                            {{
+                                col.valuePipe
+                                    ? (col.valuePipe(row) | number : col.format)
+                                    : (row[col.field] | number : col.format)
+                            }}
+                        </span>
+
+                        <!-- Date Field Rendering -->
+                        <span *ngSwitchCase="'date'">
+                            {{ row[col.field] | date : col.format }}
+                        </span>
+
+                        <!-- Actions Column -->
+                        <span *ngSwitchCase="'action'">
+                            <ng-container *ngIf="col.type === 'action'">
+                                <div class="flex">
+                                    <button
+                                        *ngFor="let action of col.actions"
+                                        pButton
+                                        pRipple
+                                        [icon]="action.icon"
+                                        [class]="action.class"
+                                        [ngStyle]="action.style"
+                                        (click)="action.click(row)"
+                                    ></button>
+                                </div>
+                            </ng-container>
+                        </span>
+                    </ng-container>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    <!-- </div> -->
+</div>
+
+<div class="content p-fluid">
+    <!-- <form class="register-form m-4" [formGroup]="form">
+        <app-dynamic-form [form]="form" [fields]="fieldConfig" [updatedValues]="updatedValues"></app-dynamic-form>
+    </form> -->
+
+    <!-- Footer with Submit Button -->
+    <!--<p-footer> -->
+    <div class="formgrid p-dialog-footer" style="padding: 0">
+        <button
+            pButton
+            pRipple
+            label="Cancel"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="close()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Select"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="selectItems()"
+        ></button>
+    </div>
+    <!--</p-footer>-->
+</div>

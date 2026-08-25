@@ -1,0 +1,120 @@
+<div class="container-fluid">
+    <app-page-title title="Sales Order List" subTitle="Sales Orders" />
+
+    <div class="row">
+        <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search sales orders...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                        <a routerLink="/sales-order/new" class="btn btn-secondary">
+                            <ng-icon name="tablerPlus" class="fs-lg me-1" /> Create Sales Order
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="id" (sort)="tableService.setSort($event.column, $event.direction)">SO #
+                                </th>
+                                <th sortable="orderDate" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Order Date</th>
+                                <th sortable="customerName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Customer</th>
+                                <th sortable="branchName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Branch</th>
+                                <th sortable="employeeName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Salesman</th>
+                                <th sortable="totalAmount"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Total Amount</th>
+                                <th sortable="totalDiscount"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Total Discount</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (salesOrder of records$ | async; track $index; let i = $index) {
+                            <tr>
+                                <td>
+                                    <h5 class="m-0 d-flex align-items-center gap-1">
+                                        <ng-icon name="tablerPackage" class="fs-lg text-primary"></ng-icon>
+                                        <a [routerLink]="['/sales-order', salesOrder.id]"
+                                            class="link-reset fw-semibold">#{{ salesOrder.invoiceNo }}</a>
+                                    </h5>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span>Order: {{ salesOrder.orderDate | date:'mediumDate' }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-start align-items-center gap-2">
+                                        <div class="avatar-sm flex-shrink-0">
+                                            <span class="avatar-title text-bg-info fw-bold rounded-circle">
+                                                {{ generateInitials(salesOrder.customerName) }}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-nowrap fs-base mb-0 lh-base">
+                                                <a class="link-reset" routerLink="/pages/profile">{{
+                                                    salesOrder.customerName }}</a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ salesOrder.branchName }}</td>
+                                <td>{{ salesOrder.employeeName }}</td>
+                                <td>
+                                    <span class="fw-semibold">{{ currency }}{{ salesOrder.totalAmount.toFixed(2)
+                                        }}</span>
+                                </td>
+                                <td>
+                                    <span class="fw-semibold">{{ currency }}{{ salesOrder.totalDiscount.toFixed(2)
+                                        }}</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <a [routerLink]="['/sales-order', salesOrder.id]"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEye" class="fs-lg" />
+                                        </a>
+                                        <a [routerLink]="['/sales-order', salesOrder.id, 'edit']"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </a>
+                                        <button type="button" class="btn btn-default btn-icon btn-sm"
+                                            (click)="downloadReport(salesOrder.id)" [disabled]="!salesOrder.id"
+                                            title="Download PDF">
+                                            <ng-icon name="tablerFileDownload" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="10" class="text-center text-muted py-3">No sales orders found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="sales orders" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

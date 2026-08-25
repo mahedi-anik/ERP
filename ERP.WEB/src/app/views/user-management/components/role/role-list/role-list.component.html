@@ -1,0 +1,103 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center mb-4">
+                <div>
+                    <form [formGroup]="form">
+                        <app-dynamic-form
+                            [form]="form"
+                            [fields]="toolBarFilterConfig"
+                            [updatedValues]="updatedValues"
+                        ></app-dynamic-form>
+                    </form>
+                </div>
+
+                <div class="my-2">
+                    <ng-container
+                        *ngFor="let action of toolbarActionConfig"
+                    >
+                        <button
+                            *ngIf="action.visible !== false"
+                            type="button"
+                            class="btn btn-primary me-2"
+                            (click)="action.action?.()"
+                        >
+                            <i [class]="action.icon"></i> {{ action.label }}
+                        </button>
+                    </ng-container>
+                </div>
+            </div>
+
+            <app-table
+                [title]="'Manage Role'"
+                [cols]="cols"
+                [rows]="10"
+                [loadOptions]="refreshListAsync.bind(this)"
+                [reload$]="reloadSubject.asObservable()"
+            ></app-table>
+
+            <!-- <p-table
+            #dt
+            [value]="roleList"
+            [columns]="cols"
+            responsiveLayout="scroll"
+            [rows]="10"
+            [(selection)]="selectedRole"
+            [paginator]="true"
+        >
+            <ng-template pTemplate="header">
+                <tr>
+                    <th
+                        *ngFor="let col of cols"
+                        [pSortableColumn]="col.sortable ? col.field : null"
+                        [ngStyle]="{ width: col.width }"
+                    >
+                        {{ col.header }}
+                        <p-sortIcon
+                            *ngIf="col.sortable"
+                            [field]="col.field"
+                        ></p-sortIcon>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData>
+                <tr>
+                    <td
+                        *ngFor="let col of cols"
+                        [ngStyle]="{ width: col.width }"
+                    >
+                        <ng-container *ngIf="!col.type">
+                            {{
+                                col.valuePipe
+                                    ? col.valuePipe(rowData)
+                                    : rowData[col.field]
+                            }}
+                        </ng-container>
+                        <ng-container *ngIf="col.type === 'action'">
+                            <div class="flex">
+                                <ng-container
+                                    *ngFor="let action of col.actions"
+                                >
+                                    <button
+                                        *ngIf="action.visible !== false"
+                                        pButton
+                                        pRipple
+                                        [icon]="action.icon"
+                                        [class]="action.class"
+                                        [ngStyle]="action.style"
+                                        (click)="action.click(rowData)"
+                                        [tooltip]="action.tooltip"
+                                        [tooltipPosition]="
+                                            action.tooltipPosition || 'top'
+                                        "
+                                    ></button>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table> -->
+        </div>
+    </div>
+</div>

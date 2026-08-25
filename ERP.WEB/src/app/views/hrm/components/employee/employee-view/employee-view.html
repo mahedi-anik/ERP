@@ -1,0 +1,400 @@
+<div class="container-fluid">
+    <app-page-title [title]="(isEditMode ? 'Edit' : 'Add') + ' Employee'" subTitle="HRM" />
+
+    <div class="row">
+        <div class="col-12">
+            <app-ui-card [title]="isEditMode ? 'Edit Employee Information' : 'New Employee Registration'">
+                <span helper-text class="badge badge-soft-success badge-label fs-xxs py-1">
+                    {{ isEditMode ? 'Edit Mode' : 'Create Mode' }}
+                </span>
+
+                <div class="ins-wizard" card-body>
+                    <!-- Wizard Tabs -->
+                    <ul class="nav nav-tabs wizard-tabs" role="tablist">
+                        @for (step of wizardSteps; track $index; let i = $index) {
+                        <li class="nav-item">
+                            <a href="javascript:void(0);" class="nav-link" [class.wizard-item-done]="i < currentStep"
+                                [class.active]="i === currentStep" (click)="goToStep(i)">
+                                <span class="d-flex align-items-center">
+                                    <ng-icon [name]="step.icon" class='fs-32' />
+                                    <span class="flex-grow-1 ms-2 text-truncate">
+                                        <span class="mb-0 lh-base d-block fw-semibold text-body fs-base">
+                                            {{ step.title }}
+                                        </span>
+                                        <span class="fs-xxs mb-0">{{ step.subtitle }}</span>
+                                    </span>
+                                </span>
+                            </a>
+                        </li>
+                        }
+                    </ul>
+
+                    <!-- Wizard Content -->
+                    <div class="tab-content pt-3">
+                        @for (step of wizardSteps; track $index; let i = $index) {
+                        <div class="tab-pane fade" [class.show]="currentStep === i" [class.active]="currentStep === i">
+
+                            <!-- Step 1: Basic Information -->
+                            @if (i === 0) {
+                            <div class="row">
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Employee ID <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.EmployeeId"
+                                        placeholder="Enter employee ID" required>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Employee Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.EmployeeName"
+                                        placeholder="Enter full name" required>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Name (Bangla)</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.EmployeeNameBangla"
+                                        placeholder="বাংলায় নাম">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Short Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.EmployeeShortName"
+                                        placeholder="Enter short name">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Branch<span class="text-danger">*</span></label>
+                                    <select class="form-select" [(ngModel)]="employee.BranchId" required>
+                                        <option value="">Select Branch</option>
+                                        @for (branch of branches; track branch.Id) {
+                                        <option [value]="branch.Id">{{ branch.BranchName }}</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">DOB<span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" [(ngModel)]="employee.DOB" required>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Joining Date<span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" [(ngModel)]="employee.JoiningDate" required>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Nationality</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.Nationality"
+                                        placeholder="Enter Nationality">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Gender</label>
+                                    <select class="form-select" [(ngModel)]="employee.Gender">
+                                        <option value="">Select Gender</option>
+                                        <option value="Boys">Boys</option>
+                                        <option value="Girls">Girls</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Blood Group</label>
+                                    <select class="form-select" [(ngModel)]="employee.BloodGroup">
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Religion</label>
+                                    <select class="form-select" [(ngModel)]="employee.Religion">
+                                        <option value="">Select Religion</option>
+                                        <option value="Islam">Islam</option>
+                                        <option value="Hinduism">Hinduism</option>
+                                        <option value="Christianity">Christianity</option>
+                                        <option value="Buddhism">Buddhism</option>
+                                        <option value="Judaism">Judaism</option>
+                                        <option value="Sikhism">Sikhism</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">NID No</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.NID"
+                                        placeholder="Enter NID No">
+                                </div>
+                            </div>
+                            }
+
+                            <!-- Step 2: Contact & Address (Updated with working checkbox) -->
+                            @if (i === 1) {
+                            <div class="row">
+                                <!-- Present Address Section -->
+                                <div class="col-12 mb-3">
+                                    <h5 class="mb-3">Present Address</h5>
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Phone Number<span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" [(ngModel)]="employee.PhoneNumber"
+                                        placeholder="Enter phone number" required>
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" [(ngModel)]="employee.Email"
+                                        placeholder="Enter email">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Present Address <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" rows="2" [(ngModel)]="employee.PresentAddress"
+                                        placeholder="Enter present address" (ngModelChange)="syncAddressesIfChecked()"
+                                        required></textarea>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">District</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.District"
+                                        (ngModelChange)="syncAddressesIfChecked()">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Thana</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.Thana"
+                                        (ngModelChange)="syncAddressesIfChecked()">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Post Office</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.PO"
+                                        (ngModelChange)="syncAddressesIfChecked()">
+                                </div>
+
+                                <!-- Same as Present Address Checkbox -->
+                                <div class="col-12 mt-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sameAsPresent"
+                                            [(ngModel)]="sameAsPresentAddress"
+                                            (ngModelChange)="onSameAsPresentAddressChange()">
+                                        <label class="form-check-label fw-semibold" for="sameAsPresent">
+                                            Same as present address
+                                        </label>
+                                        <small class="text-muted d-block mt-1">
+                                            Check this to copy all present address details to permanent address
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Permanent Address Section -->
+                                <div class="col-12 mt-4 mb-3">
+                                    <h5 class="mb-3">Permanent Address</h5>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Permanent Address</label>
+                                    <textarea class="form-control" rows="2" [(ngModel)]="employee.PermanentAddress"
+                                        placeholder="Enter permanent address"
+                                        [readonly]="sameAsPresentAddress"></textarea>
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">District</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.PermanentDistrict"
+                                        placeholder="Enter district" [readonly]="sameAsPresentAddress">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Thana</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.PermanentThana"
+                                        placeholder="Enter thana" [readonly]="sameAsPresentAddress">
+                                </div>
+                                <div class="col-xl-4 mb-3">
+                                    <label class="form-label">Post Office</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.PermanentPO"
+                                        placeholder="Enter post office" [readonly]="sameAsPresentAddress">
+                                </div>
+                            </div>
+                            }
+
+                            <!-- Step 3: Employment Details -->
+                            @if (i === 2) {
+                            <div class="row">
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Department<span class="text-danger">*</span></label>
+                                    <select class="form-select" [(ngModel)]="employee.DepartmentId" required>
+                                        <option value="">Select Department</option>
+                                        @for (department of departments; track department.Id) {
+                                        <option [value]="department.Id">{{ department.DepartmentName }}</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Designation<span class="text-danger">*</span></label>
+                                    <select class="form-select" [(ngModel)]="employee.DesignationId" required>
+                                        <option value="">Select Designation</option>
+                                        @for (designation of designations; track designation.Id) {
+                                        <option [value]="designation.Id">{{ designation.DesignationName }}</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Salary Scale</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.SalaryScale"
+                                        placeholder="Enter salary scale">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Basic Salary<span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" [(ngModel)]="employee.BasicSalary"
+                                        placeholder="Enter basic salary" required>
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">House Rent</label>
+                                    <input type="number" class="form-control" [(ngModel)]="employee.HouseRent"
+                                        placeholder="Enter house rent">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Medical Allowance</label>
+                                    <input type="number" class="form-control" [(ngModel)]="employee.MedicalAllowance"
+                                        placeholder="Enter medical allowance">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Transport Allowance</label>
+                                    <input type="number" class="form-control" [(ngModel)]="employee.TransportAllowance"
+                                        placeholder="Enter transport allowance">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Provident Fund</label>
+                                    <input type="number" class="form-control" [(ngModel)]="employee.ProvidentFund"
+                                        placeholder="Enter provident fund">
+                                </div>
+                            </div>
+                            }
+
+                            <!-- Step 4: Bank & Documents -->
+                            @if (i === 3) {
+                            <div class="row">
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Bank Account</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.BankAccount"
+                                        placeholder="Enter bank account number">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Bank Information</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.BankInformation"
+                                        placeholder="Enter bank details">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">NID</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.NID"
+                                        placeholder="Enter NID number">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Passport No</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.PassportNo"
+                                        placeholder="Enter passport number">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">TIN</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.TIN"
+                                        placeholder="Enter TIN">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Profile Image</label>
+                                    <input type="file" class="form-control" accept="image/*">
+                                </div>
+                            </div>
+                            }
+
+                            <!-- Step 5: Family Information -->
+                            @if (i === 4) {
+                            <div class="row">
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Father's Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.FathersName"
+                                        placeholder="Enter father's name">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Father's Mobile</label>
+                                    <input type="tel" class="form-control" [(ngModel)]="employee.FathersMobileNo"
+                                        placeholder="Enter father's mobile">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Mother's Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.MothersName"
+                                        placeholder="Enter mother's name">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Mother's Mobile</label>
+                                    <input type="tel" class="form-control" [(ngModel)]="employee.MothersMobileNo"
+                                        placeholder="Enter mother's mobile">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Spouse Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.SpouseName"
+                                        placeholder="Enter spouse name">
+                                </div>
+                                <div class="col-xl-6 mb-3">
+                                    <label class="form-label">Spouse Mobile</label>
+                                    <input type="tel" class="form-control" [(ngModel)]="employee.SpouseMobileNo"
+                                        placeholder="Enter spouse mobile">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Emergency Contact Name</label>
+                                    <input type="text" class="form-control" [(ngModel)]="employee.EmergencyContactName"
+                                        placeholder="Enter emergency contact name">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Emergency Contact Mobile</label>
+                                    <input type="tel" class="form-control"
+                                        [(ngModel)]="employee.EmergencyContactMobileNo"
+                                        placeholder="Enter emergency contact mobile">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label me-3 d-block">Status:</label>
+
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                                            [(ngModel)]="employee.IsActive" [value]="true" />
+                                        <label class="form-check-label" for="activeRadio"
+                                            [class.fw-bold]="employee.IsActive === true"
+                                            [class.text-success]="employee.IsActive === true">
+                                            Active
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                                            [(ngModel)]="employee.IsActive" [value]="false" />
+                                        <label class="form-check-label" for="inactiveRadio"
+                                            [class.fw-bold]="employee.IsActive === false"
+                                            [class.text-danger]="employee.IsActive === false">
+                                            Inactive
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            }
+
+                            <!-- Navigation Buttons -->
+                            <div class="d-flex justify-content-between mt-3">
+                                <div>
+                                    @if (i > 0) {
+                                    <button type="button" class="btn btn-secondary me-2" (click)="previousStep()">
+                                        ← Back: {{ wizardSteps[i-1].title }}
+                                    </button>
+                                    }
+                                    <button type="button" class="btn btn-light" (click)="cancel()">
+                                        Cancel
+                                    </button>
+                                </div>
+
+                                <div>
+                                    @if (i < wizardSteps.length - 1) { <button type="button" class="btn btn-primary"
+                                        (click)="nextStep()" [disabled]="!isStepValid()">
+                                        Next: {{ wizardSteps[i+1].title }} →
+                                        </button>
+                                        }
+                                        @if (i === wizardSteps.length - 1) {
+                                        <button type="button" class="btn btn-success" (click)="saveEmployee()">
+                                            {{ isEditMode ? 'Update' : 'Save' }} Employee
+                                        </button>
+                                        }
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </app-ui-card>
+        </div>
+    </div>
+</div>

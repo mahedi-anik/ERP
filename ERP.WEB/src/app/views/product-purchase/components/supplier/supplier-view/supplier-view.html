@@ -1,0 +1,100 @@
+<div class="container-fluid p-3">
+    <form #supplierFormRef="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="branchId" class="form-label">Branch</label>
+                <select class="form-select" id="branchId" name="BranchId" [(ngModel)]="supplierForm.BranchId"
+                    (change)="onBranchChange()" #branchId="ngModel" required>
+                    <option value="" disabled selected>Select an active branch</option>
+                    @for (branch of branches; track branch.Id) {
+                    <option [value]="branch.Id">{{ branch.BranchName }}</option>
+                    }
+                </select>
+                @if (branchId.invalid && branchId.touched) {
+                <div class="text-danger small mt-1">Please select a branch</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="supplierName" class="form-label">Supplier Name</label>
+                <input type="text" class="form-control" id="supplierName" name="SupplierName"
+                    [(ngModel)]="supplierForm.SupplierName" placeholder="Enter supplier name" #supplierName="ngModel"
+                    required>
+                @if (supplierName.invalid && supplierName.touched) {
+                <div class="text-danger small mt-1">Supplier name is required</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="mobile" class="form-label">Mobile No</label>
+                <input type="tel" class="form-control" id="mobile" name="Mobile" [(ngModel)]="supplierForm.Mobile"
+                    placeholder="Enter mobile number" #mobile="ngModel" required>
+                @if (mobile.invalid && mobile.touched) {
+                <div class="text-danger small mt-1">Mobile number is required</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" name="Email" [(ngModel)]="supplierForm.Email"
+                    placeholder="Enter email" #email="ngModel" required email>
+                @if (email.invalid && email.touched) {
+                <div class="text-danger small mt-1">
+                    @if (email.errors?.['required']) { Email is required }
+                    @if (email.errors?.['email']) { Please enter a valid email }
+                </div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="ContactPersonName" class="form-label">Contact Person Name</label>
+                <input type="text" class="form-control" id="contactPersonName" name="ContactPersonName"
+                    [(ngModel)]="supplierForm.ContactPersonName" placeholder="Enter contact person name"
+                    #contactPersonName="ngModel">
+            </div>
+            <div class="col-md-6">
+                <label for="ContactPersonMobile" class="form-label">Contact Person Number</label>
+                <input type="text" class="form-control" id="contactPersonMobile" name="ContactPersonMobile"
+                    [(ngModel)]="supplierForm.ContactPersonMobile" placeholder="Enter contact person mobile no"
+                    #contactPersonName="ngModel">
+            </div>
+
+            <div class="col-md-6">
+                <label for="address" class="form-label">Address</label>
+                <input type="text" class="form-control" id="address" name="Address" [(ngModel)]="supplierForm.Address"
+                    placeholder="Enter Address" #address="ngModel" required>
+                @if (address.invalid && address.touched) {
+                <div class="text-danger small mt-1">Address is required</div>
+                }
+            </div>
+
+            <!-- Status radio buttons inline -->
+            <div class="col-md-6">
+                <label class="form-label me-3 d-block">Status:</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                        [(ngModel)]="supplierForm.IsActive" [value]="true" />
+                    <label class="form-check-label" for="activeRadio" [class.fw-bold]="supplierForm.IsActive === true"
+                        [class.text-success]="supplierForm.IsActive === true">
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                        [(ngModel)]="supplierForm.IsActive" [value]="false" />
+                    <label class="form-check-label" for="inactiveRadio"
+                        [class.fw-bold]="supplierForm.IsActive === false"
+                        [class.text-danger]="supplierForm.IsActive === false">
+                        Inactive
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer mt-4 px-0 pb-0">
+            <button type="button" class="btn btn-light" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!supplierFormRef.valid">
+                {{ isEditMode ? 'Update Supplier' : 'Add New Supplier' }}
+            </button>
+        </div>
+    </form>
+</div>

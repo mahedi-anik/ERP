@@ -1,0 +1,123 @@
+<div class="container-fluid">
+    <app-page-title title="Products" subTitle="Inventory Setup" />
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search products...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                        <button class="btn btn-primary" (click)="openAddProductModal(ProductModal)">
+                            <ng-icon name="tablerPlus" class="me-1" /> New Product
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="categoryName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Category
+                                </th>
+                                <th sortable="productName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Name
+                                </th>
+                                <th sortable="brandName" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Brand
+                                </th>
+                                <th sortable="code" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Code
+                                </th>
+                                <th sortable="buyingPrice"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Buying Price
+                                </th>
+                                <th sortable="sellingPrice"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Selling Price
+                                </th>
+                                <th sortable="VAT"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">
+                                    VAT
+                                </th>
+                                <th sortable="isActive" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Status
+                                </th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (product of records$ | async; track $index) {
+                            <tr>
+                                <td>
+                                    {{product.categoryName }}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div>
+                                            <h5 class="mb-0 fs-base">
+                                                <a routerLink="/pages/profile/{{product.id}}" class="link-reset">
+                                                    {{ product.productName }}
+                                                </a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ product.brandName }}</td>
+                                <td>{{ product.code }}</td>
+                                <td>{{ product.buyingPrice }}</td>
+                                <td>{{ product.sellingPrice }}</td>
+                                <td>{{ product.VAT }}</td>
+                                <td>
+                                    <span class="badge badge-label" [class]="getStatusClass(product.isActive)">
+                                        {{ getStatusText(product.isActive) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <button (click)="openEditProductModal(ProductModal, product)"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="9" class="text-center text-muted py-3">No products found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="productCategories" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal using the view component -->
+<ng-template #ProductModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h5>
+        <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body p-0">
+        <app-product-view [product]="selectedProduct" [isEditMode]="isEditMode" (productSaved)="onProductSaved($event)"
+            (cancel)="modal.dismiss()">
+        </app-product-view>
+    </div>
+</ng-template>

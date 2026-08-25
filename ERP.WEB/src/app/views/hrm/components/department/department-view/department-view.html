@@ -1,0 +1,54 @@
+<div class="container-fluid p-3">
+    <form #departmentFormRef="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+
+            <div class="col-md-12">
+                <label for="departmentName" class="form-label">Department Name</label>
+                <input type="text" class="form-control" id="departmentName" name="DepartmentName"
+                    [(ngModel)]="departmentForm.DepartmentName" placeholder="Enter department name"
+                    #departmentName="ngModel" required>
+                @if (departmentName.invalid && departmentName.touched) {
+                <div class="text-danger small mt-1">Department name is required</div>
+                }
+            </div>
+
+            <div class="col-md-12">
+                <label for="remarks" class="form-label">Remarks</label>
+                <input type="text" class="form-control" id="remarks" name="Remarks"
+                    [(ngModel)]="departmentForm.Remarks" placeholder="Enter department remarks">
+            </div>
+
+            <!-- Status radio buttons inline -->
+            <div class="col-md-6">
+                <label class="form-label me-3 d-block">Status:</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                        [(ngModel)]="departmentForm.IsActive" [value]="true" />
+                    <label class="form-check-label" for="activeRadio" [class.fw-bold]="departmentForm.IsActive === true"
+                        [class.text-success]="departmentForm.IsActive === true">
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                        [(ngModel)]="departmentForm.IsActive" [value]="false" />
+                    <label class="form-check-label" for="inactiveRadio"
+                        [class.fw-bold]="departmentForm.IsActive === false"
+                        [class.text-danger]="departmentForm.IsActive === false">
+                        Inactive
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer mt-4 px-0 pb-0">
+            <button type="button" class="btn btn-light" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!departmentFormRef.valid">
+                {{ isEditMode ? 'Update Department Info!' : 'Add New Department' }}
+            </button>
+        </div>
+    </form>
+</div>

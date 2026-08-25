@@ -1,0 +1,41 @@
+.custom-image-uploader {
+    width: 100%;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.file-name {
+    flex: 1; /* Allows input to take up available space */
+    height: 36px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.p-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    width: 35px;
+}
+
+.hidden-input {
+    display: none;
+}
+
+.image-preview-container {
+    padding: 10px;
+}
+
+.image-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}

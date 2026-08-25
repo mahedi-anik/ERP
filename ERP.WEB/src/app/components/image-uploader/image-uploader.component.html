@@ -1,0 +1,51 @@
+<div class="custom-image-uploader">
+    <!-- File Input Row -->
+    <div class="file-row">
+        <!-- File Name -->
+        <input type="text"
+               class="form-control file-name"
+               [value]="uploadedFileName"
+               placeholder="No file selected"
+               readonly />
+
+        <!-- Upload Button -->
+        <button type="button" class="btn btn-success" (click)="fileInput.click()">
+            <i class="fas fa-upload"></i>
+        </button>
+
+        <!-- Delete Button -->
+        <button type="button" class="btn btn-danger" (click)="deleteFile()">
+            <i class="fas fa-trash"></i>
+        </button>
+
+        <!-- View Button -->
+        <button type="button"
+                class="btn btn-secondary"
+                (click)="openImageModal()"
+                [disabled]="!imageUrl">
+            <i class="fas fa-eye"></i>
+        </button>
+
+        <!-- Hidden File Input -->
+        <input #fileInput
+               type="file"
+               class="hidden-input"
+               (change)="onFileSelect($event)"
+               accept="image/*" />
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imagePreviewModalLabel">Image Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img [src]="imageUrl" alt="profile image" class="img-fluid" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="container-fluid p-3">
+    <form #designationFormRef="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="departmentId" class="form-label">Department</label>
+                <select class="form-select" id="departmentId" name="DepartmentId"
+                    [(ngModel)]="designationForm.DepartmentId" (change)="onDepartmentChange()" #depatmentId="ngModel"
+                    required>
+                    <option value="" disabled selected>Select an active Department</option>
+                    @for (department of departments; track department.Id) {
+                    <option [value]="department.Id">{{ department.DepartmentName }}</option>
+                    }
+                </select>
+                @if (depatmentId.invalid && depatmentId.touched) {
+                <div class="text-danger small mt-1">Please select a Department</div>
+                }
+            </div>
+            <div class="col-md-6">
+                <label for="designationName" class="form-label">Designation Name</label>
+                <input type="text" class="form-control" id="designationName" name="DesignationName"
+                    [(ngModel)]="designationForm.DesignationName" placeholder="Enter designation name"
+                    #designationName="ngModel" required>
+                @if (designationName.invalid && designationName.touched) {
+                <div class="text-danger small mt-1">Designation name is required</div>
+                }
+            </div>
+
+            <div class="col-md-12">
+                <label for="remarks" class="form-label">Remarks</label>
+                <input type="text" class="form-control" id="remarks" name="remarks"
+                    [(ngModel)]="designationForm.Remarks" placeholder="Enter remarks">
+            </div>
+
+            <!-- Status radio buttons inline -->
+            <div class="col-md-6">
+                <label class="form-label me-3 d-block">Status:</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                        [(ngModel)]="designationForm.IsActive" [value]="true" />
+                    <label class="form-check-label" for="activeRadio"
+                        [class.fw-bold]="designationForm.IsActive === true"
+                        [class.text-success]="designationForm.IsActive === true">
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                        [(ngModel)]="designationForm.IsActive" [value]="false" />
+                    <label class="form-check-label" for="inactiveRadio"
+                        [class.fw-bold]="designationForm.IsActive === false"
+                        [class.text-danger]="designationForm.IsActive === false">
+                        Inactive
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer mt-4 px-0 pb-0">
+            <button type="button" class="btn btn-light" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!designationFormRef.valid">
+                {{ isEditMode ? 'Update Designation Info!' : 'Add New Designation' }}
+            </button>
+        </div>
+    </form>
+</div>

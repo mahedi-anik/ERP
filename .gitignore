@@ -1,0 +1,63 @@
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Visual Studio & IDEs
+.vs/
+.idea/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+# ==========================================
+# ASP.NET Core / .NET Build Artifacts & Cache
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.log
+publish/
+repository.diagnostics/
+
+# User-specific & local settings files
+appsettings.*.Local.json
+appsettings.Local.json
+**/Properties/launchSettings.json.user
+
+# NuGet packages output
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+# ==========================================
+# Angular / Node.js
+# ==========================================
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Angular build outputs & cache
+.angular/
+dist/
+tmp/
+out-tsc/
+coverage/
+*.lcov
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment files
+.env
+.env.local
+.env.*.local

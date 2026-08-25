@@ -1,0 +1,121 @@
+<div class="container-fluid">
+    <app-page-title title="Companies" subTitle="Company" />
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search companies...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="companyName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Company Name
+                                </th>
+                                <th sortable="email" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Email
+                                </th>
+                                <th sortable="phoneNumber"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Phone
+                                </th>
+                                <th sortable="address" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Address
+                                </th>
+                                <th sortable="taxId" (sort)="tableService.setSort($event.column, $event.direction)">Tax
+                                    ID
+                                </th>
+                                <th sortable="website" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Website
+                                </th>
+                                <th sortable="isActive" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Status
+                                </th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (company of records$ | async; track $index) {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div>
+                                            <h5 class="mb-0 fs-base">
+                                                <a routerLink="/pages/profile/{{company.id}}" class="link-reset">{{
+                                                    company.companyName }}</a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ company.email }}</td>
+                                <td>
+                                    {{ company.phoneNumber }}
+                                    @if (company.optionalPhoneNumber) {
+                                    <br>
+                                    <small class="text-muted">{{ company.optionalPhoneNumber }}</small>
+                                    }
+                                </td>
+                                <td>{{ company.address }}</td>
+                                <td>{{ company.taxId }}</td>
+                                <td>
+                                    <a [href]="company.website" target="_blank" class="text-muted">
+                                        {{ company.website }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge badge-label" [class]="getStatusClass(company.isActive)">
+                                        {{ getStatusText(company.isActive) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <button (click)="openEditCompanyModal(companyModal, company)"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="9" class="text-center text-muted py-3">No companies found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="companies" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal using the view component -->
+<ng-template #companyModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">{{ isEditMode ? 'Edit Company' : 'Add New Company' }}</h5>
+        <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body p-0">
+        <app-company-view [company]="selectedCompany" [isEditMode]="isEditMode" (companySaved)="onCompanySaved($event)"
+            (cancel)="modal.dismiss()">
+        </app-company-view>
+    </div>
+</ng-template>

@@ -1,0 +1,65 @@
+<div class="content p-fluid">
+    <form class="register-form m-4" [formGroup]="form">
+        <div class="formgrid grid">
+            <div class="col-6">
+                <div class="field">
+                    <label for="FirstName">First Name</label>
+                    <input type="text" class="form-control" id="FirstName" formControlName="FirstName" required />
+                    <small class="ng-dirty ng-invalid" *ngIf="submitted">First Name is required.</small>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="field">
+                    <label for="LastName">Last Name</label>
+                    <input type="text" class="form-control" id="LastName" formControlName="LastName" required />
+                    <small class="ng-dirty ng-invalid" *ngIf="submitted">Last Name is required.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="formgrid grid">
+            <div class="col-6">
+                <div class="field">
+                    <label for="Email">Email</label>
+                    <input type="text" class="form-control" id="Email" formControlName="Email" required />
+                    <small class="ng-dirty ng-invalid" *ngIf="submitted">Email is required.</small>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="field">
+                    <label for="PhoneNumber">PhoneNumber</label>
+                    <input type="text" class="form-control" id="PhoneNumber" formControlName="PhoneNumber" required />
+                    <small class="ng-dirty ng-invalid" *ngIf="submitted">PhoneNumber is required.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="formgrid">
+            <h6 class="text-muted">Roles</h6>
+            <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                <div class="form-check" *ngFor="let role of roleList; let i = index">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        [id]="'role-' + i"
+                        [value]="role"
+                        (change)="onRoleChange($event, role)"
+                        [checked]="isRoleSelected(role)"
+                    />
+                    <label class="form-check-label" [for]="'role-' + i">
+                        {{ role }}
+                    </label>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-end gap-3 mt-3">
+        <button type="button" class="btn btn-secondary" (click)="close()">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <button type="button" class="btn btn-primary" (click)="onFormSubmit()">
+            <i class="bi bi-check-circle me-1"></i>Save
+        </button>
+    </div>
+</div>

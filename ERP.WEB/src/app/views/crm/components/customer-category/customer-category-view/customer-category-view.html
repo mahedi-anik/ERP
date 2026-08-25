@@ -1,0 +1,54 @@
+<div class="container-fluid p-3">
+    <form #customerCategoryFormRef="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label for="categoryName" class="form-label">Category Name</label>
+                <input type="text" class="form-control" id="categoryName" name="CategoryName"
+                    [(ngModel)]="customerCategoryForm.CategoryName" placeholder="Enter category name"
+                    #categoryName="ngModel" required>
+                @if (categoryName.invalid && categoryName.touched) {
+                <div class="text-danger small mt-1">Category name is required</div>
+                }
+            </div>
+
+            <div class="col-md-12">
+                <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" id="description" name="Description"
+                    [(ngModel)]="customerCategoryForm.Description" placeholder="Enter uom description">
+            </div>
+
+            <!-- Status radio buttons inline -->
+            <div class="col-md-6">
+                <label class="form-label me-3 d-block">Status:</label>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="activeRadio"
+                        [(ngModel)]="customerCategoryForm.IsActive" [value]="true" />
+                    <label class="form-check-label" for="activeRadio"
+                        [class.fw-bold]="customerCategoryForm.IsActive === true"
+                        [class.text-success]="customerCategoryForm.IsActive === true">
+                        Active
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="IsActive" id="inactiveRadio"
+                        [(ngModel)]="customerCategoryForm.IsActive" [value]="false" />
+                    <label class="form-check-label" for="inactiveRadio"
+                        [class.fw-bold]="customerCategoryForm.IsActive === false"
+                        [class.text-danger]="customerCategoryForm.IsActive === false">
+                        Inactive
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer mt-4 px-0 pb-0">
+            <button type="button" class="btn btn-light" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!customerCategoryFormRef.valid">
+                {{ isEditMode ? 'Update Product Category' : 'Add New Product Category' }}
+            </button>
+        </div>
+    </form>
+</div>

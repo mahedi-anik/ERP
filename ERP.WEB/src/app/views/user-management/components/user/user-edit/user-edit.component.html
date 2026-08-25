@@ -1,0 +1,35 @@
+<div class="content p-fluid">
+    <form class="register-form m-4" [formGroup]="form">
+        <app-dynamic-form
+            [form]="form"
+            [fields]="formFields"
+            [updatedValues]="updatedValues"
+        ></app-dynamic-form>
+    </form>
+
+    <div class="d-flex justify-content-end gap-3 mt-1">
+        <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="close()"
+        >
+            <i class="fas fa-times"></i> Cancel
+        </button>
+        <button
+            *ngIf="id === '' && hasFeaturePermission(moduleId + '/Add')"
+            type="button"
+            class="btn btn-primary"
+            (click)="onFormSubmit()"
+        >
+            <i class="fas fa-check"></i> Save
+        </button>
+        <button
+            *ngIf="id !== '' && hasFeaturePermission(moduleId + '/Edit')"
+            type="button"
+            class="btn btn-primary"
+            (click)="onFormSubmit()"
+        >
+            <i class="fas fa-check"></i> Save
+        </button>
+    </div>
+</div>

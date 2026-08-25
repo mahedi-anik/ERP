@@ -1,0 +1,97 @@
+<div class="content p-fluid">
+    <form class="register-form m-4" [formGroup]="form">
+        <app-dynamic-form
+            [form]="form"
+            [fields]="formFields"
+            [updatedValues]="updatedValues"
+        ></app-dynamic-form>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th *ngFor="let col of treeColumns">{{ col.header }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let node of treeNodeList">
+                    <td *ngFor="let col of treeColumns; let i = index">
+                        <!-- Menu column -->
+                        <ng-container *ngIf="col.header === 'Menu'">
+                            <span *ngIf="node.children && node.children.length > 0" class="me-2">
+                                <i class="bi bi-chevron-right" (click)="toggleNode(node)"></i>
+                            </span>
+                            {{ node.data[col.field] }}
+                        </ng-container>
+
+                        <!-- Add checkbox column -->
+                        <ng-container *ngIf="col.header === 'Add'">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                *ngIf="node.data.HasAddPermission"
+                                [(ngModel)]="node.data.AllowedToAdd"
+                                (change)="onCheckboxChange($event, node.data, 'AllowedToAdd')"
+                            />
+                        </ng-container>
+
+                        <!-- Edit checkbox column -->
+                        <ng-container *ngIf="col.header === 'Edit'">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                *ngIf="node.data.HasEditPermission"
+                                [(ngModel)]="node.data.AllowedToEdit"
+                                (change)="onCheckboxChange($event, node.data, 'AllowedToEdit')"
+                            />
+                        </ng-container>
+
+                        <!-- Delete checkbox column -->
+                        <ng-container *ngIf="col.header === 'Delete'">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                *ngIf="node.data.HasDeletePermission"
+                                [(ngModel)]="node.data.AllowedToDelete"
+                                (change)="onCheckboxChange($event, node.data, 'AllowedToDelete')"
+                            />
+                        </ng-container>
+
+                        <!-- Additional features column -->
+                        <ng-container *ngIf="col.header === 'Additional'">
+                            <select
+                                class="form-select form-select-sm"
+                                *ngIf="node.data.AdditionalAvailableFeatures && node.data.AdditionalAvailableFeatures.length > 0"
+                                [(ngModel)]="node.data.AdditionalSelectedFeatures"
+                                multiple
+                            >
+                                <option *ngFor="let feature of node.data.AdditionalAvailableFeatures" [value]="feature">
+                                    {{ feature }}
+                                </option>
+                            </select>
+                        </ng-container>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer with Submit Button -->
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="close()"
+        >
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <button
+            type="button"
+            class="btn btn-primary"
+            (click)="onFormSubmit()"
+        >
+            <i class="bi bi-check-circle me-1"></i>Save
+        </button>
+    </div>
+</div>

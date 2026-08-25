@@ -1,0 +1,137 @@
+<div class="user-profile-container">
+    <div class="profile-sidebar">
+        <div class="profile-image-wrapper">
+            <img
+                [src]="
+                    profileImage && profileImage.length > 0
+                        ? profileImage
+                        : 'assets/layout/images/UserAvatar.png'
+                "
+                alt="profile"
+                class="profile-photo"
+            />
+            <button
+                class="remove-photo-btn"
+                *ngIf="profileImage && profileImage.length > 0"
+                (click)="removePhoto()"
+            >
+                &times;
+            </button>
+        </div>
+        <input
+            #fileInput
+            type="file"
+            (change)="uploadPhoto($event)"
+            accept="image/*"
+            hidden
+        />
+        <button class="upload-btn" (click)="triggerFileInput()">
+            Upload Photo
+        </button>
+
+        <div class="password-section">
+            <form class="register-form m-4" [formGroup]="resetPasswordForm">
+                <app-dynamic-form
+                    [form]="resetPasswordForm"
+                    [fields]="resetPasswordFormFields"
+                    [updatedValues]="resetPasswordUpdatedValues"
+                ></app-dynamic-form>
+                <button class="change-password-btn" (click)="changePassword()">
+                    Change Password
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="profile-details">
+        <form class="register-form m-4" [formGroup]="profileForm">
+            <app-dynamic-form
+                [form]="profileForm"
+                [fields]="profileFormFields"
+                [updatedValues]="profileUpdatedValues"
+            ></app-dynamic-form>
+        </form>
+
+        <div class="d-flex justify-content-end gap-3 mt-1">
+            <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="close()"
+            >
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button
+                type="button"
+                class="btn btn-primary"
+                (click)="onFormSubmit()"
+            >
+                <i class="fas fa-check"></i> Save
+            </button>
+        </div>
+
+        <!-- <div class="form-section">
+            <h2>Profile Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" value="gene.rodrig" />
+                </div>
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" value="Gene" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nickname</label>
+                    <input type="text" value="Gene.r" />
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select>
+                        <option>Subscriber</option>
+                        <option>Admin</option>
+                        <option>User</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" value="Rodriguez" />
+                </div>
+                <div class="form-group">
+                    <label>Display Name Publicly as</label>
+                    <input type="text" value="Gene" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Contact Info</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email (required)</label>
+                    <input type="email" value="gene.rodrig@gmail.com" />
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="text" value="@gene-rod" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="text" value="gene-roding.webflow.io" />
+                </div>
+                <div class="form-group">
+                    <label>Telegram</label>
+                    <input type="text" value="@gene-rod" />
+                </div>
+            </div>
+        </div> -->
+    </div>
+</div>

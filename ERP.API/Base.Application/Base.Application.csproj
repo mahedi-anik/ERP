@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="DTOs\Responses\Response.cs" />
+    <Compile Remove="Extensions\ExpressionUtility.cs" />
+    <Compile Remove="Extensions\TypeConversionUtility.cs" />
+    <Compile Remove="Repositories\GenericRepository.cs" />
+    <Compile Remove="Services\AccessPermissionDataFilterService.cs" />
+    <Compile Remove="Services\ActiveFeatureSubscriptionValidationService.cs" />
+    <Compile Remove="Services\Interfaces\IActiveFeatureSubscriptionValidationService.cs" />
+    <Compile Remove="Services\Interfaces\IOrganizationalContextDataFilterService_1.cs" />
+    <Compile Remove="Utilities\ExpressionUtility.cs" />
+    <Compile Remove="Utilities\TypeConversionUtility.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Application.DataModel\Application.DataModel.csproj" />
+    <ProjectReference Include="..\Base.Domain\Base.Domain.csproj" />
+  </ItemGroup>
+</Project>

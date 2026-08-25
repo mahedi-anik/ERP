@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Providers\**" />
+    <Compile Remove="Queries\FeatureSubscriptionSettings\**" />
+    <EmbeddedResource Remove="Providers\**" />
+    <EmbeddedResource Remove="Queries\FeatureSubscriptionSettings\**" />
+    <None Remove="Providers\**" />
+    <None Remove="Queries\FeatureSubscriptionSettings\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Commands\AddClaimPermissionCommand.cs" />
+    <Compile Remove="DTOs\Responses\UserResponse.cs" />
+    <Compile Remove="DTOs\Responses\WorkFlowResponse.cs" />
+    <Compile Remove="DTOs\Responses\WorkFlowStepPendingToResponse.cs" />
+    <Compile Remove="DTOs\Responses\WorkFlowStepResponse.cs" />
+    <Compile Remove="DTOs\Responses\WorkFlowTransactionResponse.cs" />
+    <Compile Remove="Extensions\AuthenticationContextExtensions.cs" />
+    <Compile Remove="Queries\GetClaimsQuery.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Base.Application\Base.Application.csproj" />
+    <ProjectReference Include="..\Identity.Domain\Identity.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Extensions\" />
+  </ItemGroup>
+</Project>

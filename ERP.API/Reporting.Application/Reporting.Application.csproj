@@ -1,0 +1,127 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+	  <None Remove="Reports\DateWiseProductPurchaseReport.rdlc" />
+	  <None Remove="Reports\SupplierDateWiseProductPurchaseReport.rdlc" />
+	  <None Remove="Reports\ProductDateWisePurchaseReport.rdlc" />
+	  <None Remove="Reports\DateWiseProductSalesReport.rdlc" />
+	  <None Remove="Reports\SupplierDateWiseProductSalesReport.rdlc" />
+	  <None Remove="Reports\ProductDateWiseSalesReport.rdlc" />
+	  <None Remove="Reports\SalesmanDateWiseProductSalesReport.rdlc" />
+	  <None Remove="Reports\CustomerDateWiseProductSalesReport.rdlc" />
+	  <None Remove="Reports\PurchaseSalesComparisonReport.rdlc" />
+	  <None Remove="Reports\StockMovementReport.rdlc" />
+	  <None Remove="Reports\TopSellingProductsReport.rdlc" />
+	  <None Remove="Reports\ProfitMarginReport.rdlc" />
+	  <None Remove="Reports\LowStockAlertReport.rdlc" />
+	  <None Remove="Reports\AvailableStockReport.rdlc" />
+	  <None Remove="Reports\WarehouseWiseAvailableStockReport.rdlc" />
+	  <None Remove="Reports\SupplierWiseAvailableStockReport.rdlc" />
+	  <None Remove="Reports\PurchaseOrderReport.rdlc" />
+	  <None Remove="Reports\SalesOrderReport.rdlc" />
+  </ItemGroup>
+  <ItemGroup>
+	  <Content Include="Reports\WarehouseWiseAvailableStockReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\SupplierWiseAvailableStockReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\PurchaseSalesComparisonReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\StockMovementReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\TopSellingProductsReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\ProfitMarginReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\LowStockAlertReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\AvailableStockReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\ProductDateWiseSalesReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\CustomerDateWiseProductSalesReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\SalesmanDateWiseProductSalesReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\SupplierDateWiseProductSalesReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\DateWiseProductSalesReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\ProductDateWisePurchaseReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\SupplierDateWiseProductPurchaseReport.rdlc">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\DateWiseProductPurchaseReport.rdlc">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\PurchaseOrderReport.rdlc">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Reports\SalesOrderReport.rdlc">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+  </ItemGroup>
+  <ItemGroup>
+	<PackageReference Include="System.CodeDom" Version="8.0.0" />
+	<PackageReference Include="Microsoft.VisualBasic" Version="10.3.0" />
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.1.33" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.8" />
+    <PackageReference Include="System.Security.Permissions" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Base.Application\Base.Application.csproj" />
+    <ProjectReference Include="..\Identity.Application\Identity.Application.csproj" />
+    <ProjectReference Include="..\InventoryManagement.Application\InventoryManagement.Application.csproj" />
+    <ProjectReference Include="..\Reporting.Domain\Reporting.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="DTOs\DataSets\dsPurchaseOrder.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsPurchaseOrder.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DTOs\DataSets\dsSalesOrder.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsSalesOrder.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="DTOs\DataSets\dsStockDetails.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsStockDetails.xsd</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="DTOs\DataSets\dsPurchaseOrder.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsPurchaseOrder.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DTOs\DataSets\dsSalesOrder.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsSalesOrder.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="DTOs\DataSets\dsStockDetails.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsStockDetails.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+</Project>

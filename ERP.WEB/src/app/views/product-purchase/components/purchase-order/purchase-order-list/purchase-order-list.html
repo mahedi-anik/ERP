@@ -1,0 +1,140 @@
+<div class="container-fluid">
+    <app-page-title title="Purchase Order List" subTitle="Purchase Orders" />
+
+    <div class="row">
+        <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search purchase orders...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                        <a routerLink="/purchase-order/new" class="btn btn-secondary">
+                            <ng-icon name="tablerPlus" class="fs-lg me-1" /> Create Purchase Order
+                        </a>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="me-2 fw-semibold">Filter By:</span>
+
+                        <div class="app-search">
+                            <select [(ngModel)]="filterType"
+                                (ngModelChange)="tableService.setFilter('purchaseType', filterType)"
+                                class="form-select form-control my-1 my-md-0">
+                                <option value="All">All Types</option>
+                                <option value="Local">Local</option>
+                                <option value="International">International</option>
+                                <option value="Import">Import</option>
+                            </select>
+                            <lucide-angular [img]="LucidePackage" class="app-search-icon text-muted" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="id" (sort)="tableService.setSort($event.column, $event.direction)">PO #
+                                </th>
+                                <th sortable="orderDate" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Order & Expected Date</th>
+                                <th sortable="supplierName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Supplier</th>
+                                <th sortable="branchName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Branch</th>
+                                <th sortable="warehouseName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Warehouse</th>
+                                <th sortable="purchaseType"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Type</th>
+                                <th sortable="totalAmount"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Total Amount</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (purchaseOrder of records$ | async; track $index; let i = $index) {
+                            <tr>
+                                <td>
+                                    <h5 class="m-0 d-flex align-items-center gap-1">
+                                        <ng-icon name="tablerPackage" class="fs-lg text-primary"></ng-icon>
+                                        <a [routerLink]="['/purchase-order', purchaseOrder.id]"
+                                            class="link-reset fw-semibold">#{{ purchaseOrder.challanNo }}</a>
+                                    </h5>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span>Order: {{ purchaseOrder.orderDate | date:'mediumDate' }}</span>
+                                        <small class="text-muted">Expected: {{ purchaseOrder.expectedArrivalDate |
+                                            date:'mediumDate' }}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-start align-items-center gap-2">
+                                        <div class="avatar-sm flex-shrink-0">
+                                            <span class="avatar-title text-bg-info fw-bold rounded-circle">
+                                                {{ generateInitials(purchaseOrder.supplierName) }}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <h5 class="text-nowrap fs-base mb-0 lh-base">
+                                                <a class="link-reset" routerLink="/pages/profile">{{
+                                                    purchaseOrder.supplierName }}</a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ purchaseOrder.branchName }}</td>
+                                <td>{{ purchaseOrder.warehouseName }}</td>
+                                <td>
+                                    <span class="badge badge-label"
+                                        [class]="getPurchaseTypeClass(purchaseOrder.purchaseType)">
+                                        {{ purchaseOrder.purchaseType }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="fw-semibold">{{ currency }}{{ purchaseOrder.totalAmount.toFixed(2)
+                                        }}</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <a [routerLink]="['/purchase-order', purchaseOrder.id]"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEye" class="fs-lg" />
+                                        </a>
+                                        <a [routerLink]="['/purchase-order', purchaseOrder.id, 'edit']"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </a>
+                                        <button type="button" class="btn btn-default btn-icon btn-sm"
+                                            (click)="downloadReport(purchaseOrder.id)" [disabled]="!purchaseOrder.id"
+                                            title="Download PDF">
+                                            <ng-icon name="tablerFileDownload" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="10" class="text-center text-muted py-3">No purchase orders found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="purchase orders" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

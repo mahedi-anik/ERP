@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Commands\Transactions\**" />
+    <Compile Remove="DTOs\Results\**" />
+    <Compile Remove="Queries\Transactions\**" />
+    <Compile Remove="Services\Interfaces\**" />
+    <EmbeddedResource Remove="Commands\Transactions\**" />
+    <EmbeddedResource Remove="DTOs\Results\**" />
+    <EmbeddedResource Remove="Queries\Transactions\**" />
+    <EmbeddedResource Remove="Services\Interfaces\**" />
+    <None Remove="Commands\Transactions\**" />
+    <None Remove="DTOs\Results\**" />
+    <None Remove="Queries\Transactions\**" />
+    <None Remove="Services\Interfaces\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Commands\AddClaimPermissionCommand.cs" />
+    <Compile Remove="DTOs\Requests\AdjustmentItemRequest.cs" />
+    <Compile Remove="DTOs\Requests\DepositItemRequest.cs" />
+    <Compile Remove="DTOs\Response\AccountResponse.cs" />
+    <Compile Remove="DTOs\Response\AdjustmentItemResponse.cs" />
+    <Compile Remove="DTOs\Response\AdjustmentResponse.cs" />
+    <Compile Remove="DTOs\Response\DepositItemDetailResponse.cs" />
+    <Compile Remove="DTOs\Response\DepositItemResponse.cs" />
+    <Compile Remove="DTOs\Response\DepositResponse.cs" />
+    <Compile Remove="DTOs\Response\MemberResponse.cs" />
+    <Compile Remove="Queries\GetClaimsQuery.cs" />
+    <Compile Remove="Services\AdjustmentDomainService.cs" />
+    <Compile Remove="Services\AdjustmentQueryFilterService.cs" />
+    <Compile Remove="Services\DepositQueryFilterService.cs" />
+    <Compile Remove="Services\PaymentScheduleGeneratorService.cs" />
+    <Compile Remove="Services\PaymentScheduleQueryDataFilterService.cs" />
+    <Compile Remove="Services\PaymentScheduleQueryService.cs" />
+    <Compile Remove="Services\PaymentTransactionService.cs" />
+    <Compile Remove="Specifications\GetAdjustmentResultsSpecification.cs" />
+    <Compile Remove="Specifications\GetDepositResultsSpecification.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Base.Application\Base.Application.csproj" />
+    <ProjectReference Include="..\InventoryManagement.Domain\InventoryManagement.Domain.csproj" />
+    <ProjectReference Include="..\Identity.Application\Identity.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DTOs\Requests\" />
+    <Folder Include="Specifications\" />
+  </ItemGroup>
+</Project>

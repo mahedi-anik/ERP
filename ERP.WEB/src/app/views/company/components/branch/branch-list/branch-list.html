@@ -1,0 +1,125 @@
+<div class="container-fluid">
+    <app-page-title title="Branches" subTitle="Branch" />
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search branches...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                        <button class="btn btn-primary" (click)="openAddBranchModal(branchModal)">
+                            <ng-icon name="tablerPlus" class="me-1" /> New Branch
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <thead class="bg-light bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="companyName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Company Name
+                                </th>
+                                <th sortable="branchName"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Branch Name
+                                </th>
+                                <th sortable="email" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Email
+                                </th>
+                                <th sortable="phoneNumber"
+                                    (sort)="tableService.setSort($event.column, $event.direction)">Phone
+                                </th>
+                                <th sortable="address" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Address
+                                </th>
+                                <th sortable="isActive" (sort)="tableService.setSort($event.column, $event.direction)">
+                                    Status
+                                </th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (branch of records$ | async; track $index) {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div>
+                                            <h5 class="mb-0 fs-base">
+                                                {{branch.companyName }}
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div>
+                                            <h5 class="mb-0 fs-base">
+                                                <a routerLink="/pages/profile/{{branch.id}}" class="link-reset">
+                                                    {{ branch.branchName }}
+                                                </a>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ branch.email }}</td>
+                                <td>
+                                    {{ branch.phoneNumber }}
+                                    @if (branch.optionalPhoneNumber) {
+                                    <br>
+                                    <small class="text-muted">{{ branch.optionalPhoneNumber }}</small>
+                                    }
+                                </td>
+                                <td>{{ branch.address }}</td>
+                                <td>
+                                    <span class="badge badge-label" [class]="getStatusClass(branch.isActive)">
+                                        {{ getStatusText(branch.isActive) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <button (click)="openEditBranchModal(branchModal, branch)"
+                                            class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="9" class="text-center text-muted py-3">No branches found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="branches" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal using the view component -->
+<ng-template #branchModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">{{ isEditMode ? 'Edit Branch' : 'Add New Branch' }}</h5>
+        <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body p-0">
+        <app-branch-view [branch]="selectedBranch" [isEditMode]="isEditMode" (branchSaved)="onBranchSaved($event)"
+            (cancel)="modal.dismiss()">
+        </app-branch-view>
+    </div>
+</ng-template>
