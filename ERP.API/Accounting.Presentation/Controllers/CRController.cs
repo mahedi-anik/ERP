@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.Vouchers.CR;
+using Accounting.Application.Commands.Vouchers.CR;
 using Accounting.Application.DTOs.Responses;
 using Accounting.Application.Queries.CR;
 using Base.Application.Attributes;
@@ -48,6 +48,12 @@ public class CRController(IMediator mediator)
 
     [HttpPost(EndpointRoutes.Action_UpdateCRVouchers)]
     public async Task<ServiceResponse> UpdateCRVouchers(UpdateCRVoucherCommand command)
+    {
+        return await mediator.Send(command);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteCRVouchers)]
+    public async Task<ServiceResponse> DeleteCRVoucher([FromQuery] DeleteCRVoucherCommand command)
     {
         return await mediator.Send(command);
     }

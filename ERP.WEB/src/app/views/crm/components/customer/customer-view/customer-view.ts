@@ -45,7 +45,7 @@ export class CustomerView implements OnInit {
     this.route.paramMap.subscribe(params => {
       this.customerId = params.get('id');
 
-      if (this.customerId && this.customerId !== 'add') {
+      if (this.customerId && this.customerId !== 'add' && this.customerId !== 'new') {
         // Check if the URL ends with 'edit'
         const urlSegments = this.router.url.split('/');
         const lastSegment = urlSegments[urlSegments.length - 1];
@@ -127,12 +127,12 @@ export class CustomerView implements OnInit {
       this.customer.TransactionHeadId = null as any;
     }
 
-    if (this.isEditMode && this.customerId && this.customerId !== 'add' && this.customerId !== 'edit') {
+    if (this.isEditMode && this.customerId && this.customerId !== 'add' && this.customerId !== 'new' && this.customerId !== 'edit') {
       // Update existing Customer
       this.customerService.updateCustomer(this.customerId, this.customer).subscribe({
         next: (response) => {
           console.log('Customer updated:', response);
-          this.router.navigate(['/customer']);
+          this.router.navigate(['/crm/customer']);
         },
         error: (error) => {
           console.error('Error updating Customer:', error);
@@ -143,7 +143,7 @@ export class CustomerView implements OnInit {
       this.customerService.createCustomer(this.customer).subscribe({
         next: (response) => {
           console.log('Customer created:', response);
-          this.router.navigate(['/customer']);
+          this.router.navigate(['/crm/customer']);
         },
         error: (error) => {
           console.error('Error creating Customer:', error);
@@ -153,6 +153,6 @@ export class CustomerView implements OnInit {
   }
 
   cancel(): void {
-    this.router.navigate(['/customer']);
+    this.router.navigate(['/crm/customer']);
   }
 }

@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Accounting.Application.Repositories.Interfaces;
 using Application.DataModel.Context;
 using Base.Application.Extensions;
@@ -78,6 +78,21 @@ public class CRRepository(
         var transaction = await FilterAsync(predicate: filter, dbset: dbset);
 
         return (count, transaction is not null ? [.. transaction] : []);
+    }
+
+    public async Task<bool> DeleteCRVoucher(string id)
+    {
+        var authCtx = authenticationContext.GetAuthenticationContext();
+        var voucher = await _applicationDbContext.Vouchers.FindAsync(id);
+        if (voucher != null)
+        {
+            voucher.IsActive = false;
+            voucher.ModifiedDate = DateTime.UtcNow;
+            voucher.ModifiedBy = authCtx.User?.Id;
+            await UpdateAsync(voucher);
+            return true;
+        }
+        return false;
     }
 
     #endregion

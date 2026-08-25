@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.DR;
+using Accounting.Application.Commands.DR;
 using Accounting.Application.DTOs.Requests;
 using Accounting.Application.Queries.DR;
 using Base.Application.Attributes;
@@ -43,6 +43,12 @@ public class DRController(IMediator mediator, IHttpContextAccessor httpContextAc
 
     [HttpPost(EndpointRoutes.Action_CreateDRVouchers)]
     public async Task<ServiceResponse> CreateDRVouchers(DRCommand command)
+    {
+        return await _mediator.Send(command);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteDRVouchers)]
+    public async Task<ServiceResponse> DeleteDRVouchers([FromQuery] DeleteDRVoucherCommand command)
     {
         return await _mediator.Send(command);
     }

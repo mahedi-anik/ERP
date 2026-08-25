@@ -1,4 +1,4 @@
-﻿using Base.Application.Repositories.Interfaces;
+using Base.Application.Repositories.Interfaces;
 using Base.Domain.Entities.Accounting;
 
 namespace Accounting.Application.Repositories.Interfaces;
@@ -20,4 +20,5 @@ public interface IAccountSubHeadTypesRepository : IBaseRepository<AccountSubHead
         long Count,
         AccountSubHeadTypes[] accountSubHeadTypes
     )> GetAccountSubHeadTypesByAccountsHead(string accountHeadTypeId);
+    Task<bool> DeleteAccountSubHeadTypes(string id);
 }

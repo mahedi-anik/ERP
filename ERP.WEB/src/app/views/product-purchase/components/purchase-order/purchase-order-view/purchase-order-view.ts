@@ -100,7 +100,7 @@ export class PurchaseOrderView implements OnInit {
       this.purchaseOrderId = id;
 
       // Logic to determine mode based on URL strings
-      if (url.includes('/purchase-order/new')) {
+      if (url.includes('/purchase-order/new') || url.includes('/purchase-order/add')) {
         this.isCreateMode = true;
         this.isEditMode = false;
         this.isViewMode = false;
@@ -350,15 +350,15 @@ export class PurchaseOrderView implements OnInit {
   // Mode-specific actions
   enterEditMode(): void {
     if (this.purchaseOrderId) {
-      this.router.navigate(['/purchase-order', this.purchaseOrderId, 'edit']);
+      this.router.navigate(['/product-purchase/purchase-order', this.purchaseOrderId, 'edit']);
     }
   }
 
   cancelEdit(): void {
     if (this.purchaseOrderId) {
-      this.router.navigate(['/purchase-order', this.purchaseOrderId]);
+      this.router.navigate(['/product-purchase/purchase-order', this.purchaseOrderId]);
     } else {
-      this.router.navigate(['/purchase-order']);
+      this.router.navigate(['/product-purchase/purchase-order']);
     }
   }
 
@@ -377,7 +377,7 @@ export class PurchaseOrderView implements OnInit {
       this.purchaseOrderService.createPurchaseOrder(formData).subscribe({
         next: (response) => {
           console.log('Purchase order created successfully');
-          this.router.navigate(['/purchase-order', response.Result.Id]);
+          this.router.navigate(['/product-purchase/purchase-order', response.Result.Id]);
         },
         error: (error) => {
           console.error('Error creating purchase order:', error);
@@ -386,7 +386,7 @@ export class PurchaseOrderView implements OnInit {
     } else if (this.isEditMode && this.purchaseOrderId) {
       this.purchaseOrderService.updatePurchaseOrder(this.purchaseOrderId, formData).subscribe({
         next: (response) => {
-          this.router.navigate(['/purchase-order']);
+          this.router.navigate(['/product-purchase/purchase-order']);
         },
         error: (error) => {
           console.error('Error updating purchase order:', error);

@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Accounting.Application.Repositories.Interfaces;
 using Application.DataModel.Context;
 using Base.Application.Extensions;
@@ -113,6 +113,25 @@ public class DRRepository(
             count,
             transaction is not null ? transaction.ToArray() : Array.Empty<FASTransaction>()
         );
+    }
+
+    public async Task<bool> DeleteDRVoucher(string voucherNo)
+    {
+        var authCtx = authenticationContext.GetAuthenticationContext();
+        var transactions = await _dbSet.Where(x => x.VoucherNo == voucherNo && x.VoucherType == VoucherType.DR).ToListAsync();
+        if (transactions.Any())
+        {
+            foreach (var item in transactions)
+            {
+                item.IsActive = false;
+                item.ModifiedDate = DateTime.UtcNow;
+                item.ModifiedBy = authCtx.User?.Id;
+                await UpdateAsync(item);
+            }
+            await _applicationDbContext.SaveChangesAsync();
+            return true;
+        }
+        return false;
     }
 
     #endregion

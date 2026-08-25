@@ -5,6 +5,7 @@ import { SalesOrderView } from './components/sales-order/sales-order-view/sales-
 export const PRODUCTSALES_ROUTES: Routes = [
     { path: 'sales-order', component: SalesOrderList },
     { path: 'sales-order/new', component: SalesOrderView },
+    { path: 'sales-order/add', component: SalesOrderView },
     { path: 'sales-order/:id', component: SalesOrderView },
     { path: 'sales-order/:id/edit', component: SalesOrderView },
 ];

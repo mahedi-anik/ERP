@@ -1,4 +1,4 @@
-﻿namespace Base.Shared.Constants;
+namespace Base.Shared.Constants;
 
 public static class EndpointRoutes
 {
@@ -115,6 +115,7 @@ public static class EndpointRoutes
     public const string Action_GetAccountsHeadTypes = "GetAccountsHeadTypes";
     public const string Action_CreateAccountsHeadType = "CreateAccountsHeadType";
     public const string Action_UpdateAccountsHeadType = "UpdateAccountsHeadType";
+    public const string Action_DeleteAccountsHeadType = "DeleteAccountsHeadType";
 
     public const string Action_GetAccountsSubHeadType = "GetAccountsSubHeadType";
     public const string Action_GetAccountsSubHeadTypes = "GetAccountsSubHeadTypes";
@@ -122,16 +123,19 @@ public static class EndpointRoutes
         "GetAccountSubHeadTypesByAccountsHead";
     public const string Action_CreateAccountsSubHeadType = "CreateAccountsSubHeadType";
     public const string Action_UpdateAccountsSubHeadType = "UpdateAccountsSubHeadType";
+    public const string Action_DeleteAccountsSubHeadType = "DeleteAccountsSubHeadType";
 
     public const string Action_GetFinancialYear = "GetFinancialYear";
     public const string Action_GetFinancialYears = "GetFinancialYears";
     public const string Action_CreateFinancialYear = "CreateFinancialYear";
     public const string Action_UpdateFinancialYear = "UpdateFinancialYear";
+    public const string Action_DeleteFinancialYear = "DeleteFinancialYear";
 
     public const string Action_GetTransactionHead = "GetTransactionHead";
     public const string Action_GetTransactionHeads = "GetTransactionHeads";
     public const string Action_CreateTransactionHead = "CreateTransactionHead";
     public const string Action_UpdateTransactionHead = "UpdateTransactionHead";
+    public const string Action_DeleteTransactionHead = "DeleteTransactionHead";
     public const string Action_GetTransactionHeadsByAccountsHeadSubHead =
         "GetTransactionHeadsByAccountsHeadSubHead";
 
@@ -140,14 +144,19 @@ public static class EndpointRoutes
     public const string Action_GetCRVouchers = "GetCRVouchers";
     public const string Action_AddCRVouchers = "AddCRVouchers";
     public const string Action_UpdateCRVouchers = "UpdateCRVouchers";
+    public const string Action_DeleteCRVouchers = "DeleteCRVouchers";
 
     public const string Action_GetDRVouchers = "GetDRVouchers";
     public const string Action_GetDRVouchersByVoucerNo = "GetDRVouchersByVoucerNo";
     public const string Action_CreateDRVouchers = "CreateDRVouchers";
+    public const string Action_UpdateDRVouchers = "UpdateDRVouchers";
+    public const string Action_DeleteDRVouchers = "DeleteDRVouchers";
 
     public const string Action_GetJVVouchers = "GetJVVouchers";
     public const string Action_GetJVVouchersByVoucerNo = "GetJVVouchersByVoucerNo";
     public const string Action_CreateJVVouchers = "CreateJVVouchers";
+    public const string Action_UpdateJVVouchers = "UpdateJVVouchers";
+    public const string Action_DeleteJVVouchers = "DeleteJVVouchers";
 
     public const string Action_GetStudentTransactionsByStudentId =
         "GetStudentTransactionsByStudentId";

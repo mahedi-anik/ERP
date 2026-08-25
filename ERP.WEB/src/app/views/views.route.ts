@@ -36,6 +36,10 @@ export const VIEWS_ROUTES: Routes = [
         loadChildren: () => import('./crm/crm.route').then(m => m.CRM_ROUTES)
     },
     {
+        path: 'accounting',
+        loadChildren: () => import('./accounting/accounting.route').then(m => m.ACCOUNTING_ROUTES)
+    },
+    {
         path: 'reports',
         loadChildren: () => import('./reports/reports.routes').then(m => m.REPORTS_ROUTES)
     },

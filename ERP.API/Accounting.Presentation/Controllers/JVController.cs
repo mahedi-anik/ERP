@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.JV;
+using Accounting.Application.Commands.JV;
 using Accounting.Application.DTOs.Requests;
 using Accounting.Application.Queries.JV;
 using Base.Application.Attributes;
@@ -43,6 +43,12 @@ public class JVController(IMediator mediator, IHttpContextAccessor httpContextAc
 
     [HttpPost(EndpointRoutes.Action_CreateJVVouchers)]
     public async Task<ServiceResponse> CreateJVVouchers(JVCommand command)
+    {
+        return await _mediator.Send(command);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteJVVouchers)]
+    public async Task<ServiceResponse> DeleteJVVouchers([FromQuery] DeleteJVVoucherCommand command)
     {
         return await _mediator.Send(command);
     }

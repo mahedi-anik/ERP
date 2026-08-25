@@ -1,4 +1,22 @@
-﻿using Accounting.Application.Repositories.Interfaces;
+﻿using Accounting.Application.Commands.AccountsHeadTypes;
+using Accounting.Application.Commands.AccountsSubHeadTypes;
+using Accounting.Application.Commands.DR;
+using Accounting.Application.Commands.FinancialYear;
+using Accounting.Application.Commands.JV;
+using Accounting.Application.Commands.TransactionHead;
+using Accounting.Application.Commands.Vouchers.CR;
+using Accounting.Application.DTOs.Requests;
+using Accounting.Application.Queries.AccountsHeadTypes;
+using Accounting.Application.Queries.AccountsSubHeadTypes;
+using Accounting.Application.Queries.CR;
+using Accounting.Application.Queries.DR;
+using Accounting.Application.Queries.FinancialYear;
+using Accounting.Application.Queries.JV;
+using Accounting.Application.Queries.TransactionHead;
+using Accounting.Application.Repositories.Interfaces;
+using Accounting.Application.Services;
+using Accounting.Application.Services.Interfaces;
+using Accounting.Application.Validators;
 using Accounting.Infrastructure.Persistence;
 using Application.DataModel.Context;
 using Base.Application.Attributes;
@@ -58,12 +76,10 @@ public static class Program
         var builder = WebApplication.CreateBuilder(args);
 
 #if DEBUG
-
         builder.Services.AddHttpLogging(options =>
         {
             options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.Request;
         });
-
 #endif
 
         builder.Services.AddCors(options =>
@@ -99,8 +115,7 @@ public static class Program
         // Add http context accessor
         builder.Services.AddHttpContextAccessor();
 
-        //Identity
-        //options => options.UseSqlServer(builder.Configuration.GetConnectionString("DatabaseConnectionString")))
+        // Identity
         builder.Services.AddDbContext<ApplicationDbContext>(
             (serviceProvider, options) =>
             {
@@ -109,7 +124,7 @@ public static class Program
                     .UseSqlServer(
                         builder.Configuration.GetConnectionString("DatabaseConnectionString")
                     )
-                    .AddInterceptors(interceptor); // Add the interceptor
+                    .AddInterceptors(interceptor);
             }
         );
 
@@ -118,8 +133,7 @@ public static class Program
             .AddUserManager<UserManager<AppUser>>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
-        //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-        //    .AddEntityFrameworkStores<ApplicationDbContext>();
+
         builder.Services.AddRazorPages();
 
         builder.Services.Configure<IdentityOptions>(options =>
@@ -154,7 +168,7 @@ public static class Program
             options.SlidingExpiration = true;
         });
 
-        //AutoMapperProfile
+        // AutoMapperProfile
         builder.Services.AddAutoMapper(typeof(BaseAutoMapperProfile).Assembly);
         builder.Services.AddAutoMapper(typeof(IdentityAutoMapperProfile).Assembly);
         builder.Services.AddAutoMapper(typeof(MasterDataAutoMapperProfile).Assembly);
@@ -166,29 +180,40 @@ public static class Program
         >(true);
         builder.Services.AddScoped<AuditTrailInterceptor>();
 
-        //Generic handlers
+        // Generic handlers
         builder.Services.AddScoped(typeof(GenericFileUploadsCommandHandler));
-        //builder.Services.AddScoped(typeof(GenericStudentsTransactionHandler));
 
-        // Add mediator
+        // Add mediator - REGISTER ALL ASSEMBLIES
         builder.Services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssemblies(
                 typeof(GenericFileUploadCommand).GetTypeInfo().Assembly,
                 typeof(AuthenticateCommand).GetTypeInfo().Assembly,
                 typeof(CreateProductCommand).GetTypeInfo().Assembly,
-                typeof(ReportQuery).GetTypeInfo().Assembly
+                typeof(ReportQuery).GetTypeInfo().Assembly,
+                typeof(CreateAccountsHeadTypesCommand).GetTypeInfo().Assembly,
+                typeof(GetAccountsSubHeadTypesQuery).GetTypeInfo().Assembly,
+                typeof(GetFinancialYearsQuery).GetTypeInfo().Assembly,
+                typeof(GetTransactionHeadsQuery).GetTypeInfo().Assembly,
+                // Add CR voucher assembly
+                typeof(AddCRVoucherCommand).GetTypeInfo().Assembly,
+                typeof(UpdateCRVoucherCommand).GetTypeInfo().Assembly,
+                typeof(DeleteCRVoucherCommand).GetTypeInfo().Assembly
             )
         );
-        //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(ReportQuery).GetTypeInfo().Assembly));
-        //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(ReportQuery).GetTypeInfo().Assembly));
-        //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(UploadBlobFileCommand).GetTypeInfo().Assembly));
-        //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(CreateEmailTemplateCommand).GetTypeInfo().Assembly));
-        //builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(AddLingoAppCommand).GetTypeInfo().Assembly));
 
-        // Add validators
+        // ============================================================
+        // ADD VALIDATORS - COMPLETE REGISTRATION
+        // ============================================================
+
+        // Generic validators
         builder.Services.AddValidators<GenericFileUploadCommandValidator>();
         builder.Services.AddValidators<AuthenticateCommandValidator>();
         builder.Services.AddValidators<CreateProductCommandValidator>();
+
+        // CreateVoucherCommand Validator
+        builder.Services.AddScoped<CreateVoucherCommandValidator>();
+
+        // Reporting validators
         builder.Services.AddScoped<IValidator<ReportQuery>, ReportQueryValidator>();
         builder.Services.AddScoped<GetDateWiseProductPurchaseReportValidator>();
         builder.Services.AddScoped<GetSupplierDateWiseProductPurchaseReportValidator>();
@@ -208,9 +233,92 @@ public static class Program
         builder.Services.AddScoped<GetPurchaseSalesComparisonReportValidator>();
         builder.Services.AddScoped<GetPurchaseOrderReportValidator>();
         builder.Services.AddScoped<GetSalesOrderReportValidator>();
-        //builder.Services.AddValidators<UploadBlobFileCommandValidator>();
-        //builder.Services.AddValidators<CreateEmailTemplateCommandValidator>();
-        //builder.Services.AddValidators<AddLingoAppCommandValidator>();
+
+        // ============================================================
+        // ACCOUNTING COMMAND VALIDATORS
+        // ============================================================
+
+        // Account Head Types
+        builder.Services.AddScoped<CreateAccountsHeadTypesCommandValidator>();
+        builder.Services.AddScoped<DeleteAccountsHeadTypeCommandValidator>();
+        builder.Services.AddScoped<UpdateAccountsHeadTypeCommandValidator>();
+
+        // Account Sub Head Types
+        builder.Services.AddScoped<CreateAccountsSubHeadTypesValidator>();
+        builder.Services.AddScoped<DeleteAccountsSubHeadTypeValidator>();
+        builder.Services.AddScoped<UpdateAccountSubHeadTypeValidator>();
+
+        // Financial Year
+        builder.Services.AddScoped<CreateFinancialYearCommandValidator>();
+        builder.Services.AddScoped<DeleteFinancialYearCommandValidator>();
+        builder.Services.AddScoped<UpdateFinancialYearCommandValidator>();
+
+        // Transaction Head
+        builder.Services.AddScoped<CreateTransactionHeadValidator>();
+        builder.Services.AddScoped<DeleteTransactionHeadValidator>();
+        builder.Services.AddScoped<UpdateTransactionHeadValidator>();
+
+        // DR Voucher
+        builder.Services.AddScoped<DRCommandValidators>();
+        builder.Services.AddScoped<DeleteDRVoucherCommandValidators>();
+
+        // JV Voucher
+        builder.Services.AddScoped<JVCommandValidators>();
+        builder.Services.AddScoped<DeleteJVVoucherCommandValidators>();
+
+        // CR Voucher
+        builder.Services.AddScoped<AddCRVoucherCommandValidators>();
+        builder.Services.AddScoped<DeleteCRVoucherCommandValidators>();
+        builder.Services.AddScoped<UpdateCRVoucherCommandValidators>();
+
+        // Voucher Item Validator (needed by AddCRVoucherCommandValidators)
+        builder.Services.AddScoped<IValidator<VoucherItemRequest>, VoucherItemRequestValidator>();
+        builder.Services.AddScoped<IValidator<AddCRVoucherCommand>, AddCRVoucherCommandValidators>();
+        // ============================================================
+        // ACCOUNTING QUERY VALIDATORS (ALL)
+        // ============================================================
+
+        // Account Head Types Queries
+        builder.Services.AddScoped<GetAccountsHeadTypeValidators>();
+        builder.Services.AddScoped<GetAccountsHeadTypesValidators>();
+
+        // Account Sub Head Types Queries
+        builder.Services.AddScoped<GetAccountsSubHeadTypesQueryValidators>();
+        builder.Services.AddScoped<GetAccountSubHeadTypesByAccountsHeadQueryValidator>();
+        builder.Services.AddScoped<GetAccountsSubHeadTypeQueryValidators>();
+
+        // Financial Year Queries
+        builder.Services.AddScoped<GetFinancialYearsQueryValidator>();
+        builder.Services.AddScoped<GetFinancialYearQueryValidator>();
+
+        // Transaction Head Queries
+        builder.Services.AddScoped<GetTransactionHeadQueryValidator>();
+        builder.Services.AddScoped<GetTransactionHeadsQueryValidator>();
+        builder.Services.AddScoped<GetTransactionHeadTypesByAccountsHeadSubHeadQueryValidator>();
+
+        // DR Queries
+        builder.Services.AddScoped<GetDRQueryValidator>();
+        builder.Services.AddScoped<GetDRsQueryValidator>();
+
+        // JV Queries
+        builder.Services.AddScoped<GetJVQueryValidator>();
+        builder.Services.AddScoped<GetJVsQueryValidator>();
+
+        // CR Queries
+        builder.Services.AddScoped<GetCRByVoucherNoQueryValidator>();
+        builder.Services.AddScoped<GetCRQueryValidator>();
+        builder.Services.AddScoped<GetCRsQueryValidator>();
+
+        // ============================================================
+        // ADD MISSING SERVICES
+        // ============================================================
+
+        // Accounting Transaction Generator Service
+        builder.Services.AddScoped<IAccountingTransactionGeneratorService, AccountingTransactionGeneratorService>();
+
+        // ============================================================
+        // END VALIDATORS & SERVICES
+        // ============================================================
 
         // Add services
         builder.Services.AddSingleton<IAuthorizationHandler, AnonymousHandler>();
@@ -224,11 +332,7 @@ public static class Program
         builder.Services.AddScoped<IStockQueryService, StockQueryService>();
         builder.Services.AddServices<IReportService, ReportService>();
 
-        //builder.Services.AddServices<IPaymentScheduleQueryService, PaymentScheduleQueryService>();
-        //builder.Services.AddServices<IReportService, ReportService>();
-        //builder.Services.AddHostedService<EmailSenderHostedService>();
-
-        //Add Helpers
+        // Add Helpers
         builder.Services.AddHelpers<
             IEntitySubscriptionSettingHelper,
             EntitySubscriptionSettingHelper
@@ -237,7 +341,7 @@ public static class Program
 
         // Add repositories
         builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
-        builder.Services.AddRepositories<IGenericRepository, GenericRepository>(); //builder.Services.AddScoped(typeof(GenericRepository));
+        builder.Services.AddRepositories<IGenericRepository, GenericRepository>();
         builder.Services.AddRepositories<IAuthTokenRepository, AuthTokenRepository>();
         builder.Services.AddRepositories<IUploadFileRepository, UploadFileRepository>();
         builder.Services.AddRepositories<IAccountHeadTypesRepository, AccountHeadTypesRepository>();
@@ -261,9 +365,13 @@ public static class Program
         builder.Services.AddRepositories<IDepartmentRepository, DepartmentRepository>();
         builder.Services.AddRepositories<IDesignationRepository, DesignationRepository>();
         builder.Services.AddRepositories<IEmployeeRepository, EmployeeRepository>();
-        //builder.Services.AddRepositories<BlobFileRepository>();
-        //builder.Services.AddRepositories<EmailTemplateRepository>();
-        //builder.Services.AddRepositories<LanguageResourcesRepository>();
+        builder.Services.AddRepositories<IAccountHeadTypesRepository, AccountHeadTypesRepository>();
+        builder.Services.AddRepositories<IAccountSubHeadTypesRepository, AccountSubHeadTypesRepository>();
+        builder.Services.AddRepositories<ITransactionHeadRepository, TransactionHeadRepository>();
+        builder.Services.AddRepositories<IFinancialYearRepository, FinancialYearRepository>();
+        builder.Services.AddRepositories<IDRRepository, DRRepository>();
+        builder.Services.AddRepositories<IJVRepository, JVRepository>();
+        builder.Services.AddRepositories<ICRRepository, CRRepository>();
 
         builder.Services.AddMvc(mvc =>
         {
@@ -361,18 +469,9 @@ public static class Program
         app.UseCors("CorsPolicy");
 
         app.UseMiddleware<JwtMiddleware>(); // custom jwt auth middleware
-        //app.ConfigureExceptionHandler();
 
         app.MapControllers();
 
         app.Run();
     }
 }
-
-#if DEBUG
-
-#endif
-
-#if DEBUG
-
-#endif

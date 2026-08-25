@@ -111,7 +111,7 @@ export class SalesOrderView implements OnInit {
       const url = this.router.url;
       this.salesOrderId = id;
 
-      if (url.includes('/sales-order/new')) {
+      if (url.includes('/sales-order/new') || url.includes('/sales-order/add')) {
         this.isCreateMode = true;
         this.isEditMode = false;
         this.isViewMode = false;
@@ -567,9 +567,9 @@ export class SalesOrderView implements OnInit {
 
   cancelEdit(): void {
     if (this.salesOrderId) {
-      this.router.navigate(['/sales-order', this.salesOrderId]);
+      this.router.navigate(['/product-sales/sales-order', this.salesOrderId]);
     } else {
-      this.router.navigate(['/sales-order']);
+      this.router.navigate(['/product-sales/sales-order']);
     }
   }
 
@@ -598,13 +598,13 @@ export class SalesOrderView implements OnInit {
     if (this.isCreateMode) {
       this.salesOrderService.createSalesOrder(formData).subscribe({
         next: (response) => {
-          this.router.navigate(['/sales-order', response.Result.Id]);
+          this.router.navigate(['/product-sales/sales-order', response.Result.Id]);
         }
       });
     } else if (this.isEditMode && this.salesOrderId) {
       this.salesOrderService.updateSalesOrder(this.salesOrderId, formData).subscribe({
         next: () => {
-          this.router.navigate(['/sales-order', this.salesOrderId]);
+          this.router.navigate(['/product-sales/sales-order', this.salesOrderId]);
         }
       });
     }

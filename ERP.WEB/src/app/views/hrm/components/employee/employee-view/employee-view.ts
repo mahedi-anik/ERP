@@ -84,7 +84,7 @@ export class EmployeeView implements OnInit {
     this.route.paramMap.subscribe(params => {
       this.employeeId = params.get('id');
 
-      if (this.employeeId && this.employeeId !== 'add') {
+      if (this.employeeId && this.employeeId !== 'add' && this.employeeId !== 'new') {
         // Check if the URL ends with 'edit'
         const urlSegments = this.router.url.split('/');
         const lastSegment = urlSegments[urlSegments.length - 1];
@@ -188,12 +188,12 @@ export class EmployeeView implements OnInit {
       this.employee.TransactionHeadId = null as any;
     }
 
-    if (this.isEditMode && this.employeeId && this.employeeId !== 'add' && this.employeeId !== 'edit') {
+    if (this.isEditMode && this.employeeId && this.employeeId !== 'add' && this.employeeId !== 'new' && this.employeeId !== 'edit') {
       // Update existing employee
       this.employeeService.updateEmployee(this.employeeId, this.employee).subscribe({
         next: (response) => {
           console.log('Employee updated:', response);
-          this.router.navigate(['/employee']);
+          this.router.navigate(['/hrm/employee']);
         },
         error: (error) => {
           console.error('Error updating employee:', error);
@@ -204,7 +204,7 @@ export class EmployeeView implements OnInit {
       this.employeeService.createEmployee(this.employee).subscribe({
         next: (response) => {
           console.log('Employee created:', response);
-          this.router.navigate(['/employee']);
+          this.router.navigate(['/hrm/employee']);
         },
         error: (error) => {
           console.error('Error creating employee:', error);
@@ -214,7 +214,7 @@ export class EmployeeView implements OnInit {
   }
 
   cancel(): void {
-    this.router.navigate(['/employee']);
+    this.router.navigate(['/hrm/employee']);
   }
 
   nextStep(): void {

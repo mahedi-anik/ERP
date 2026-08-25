@@ -1,4 +1,4 @@
-﻿using Base.Domain.Entities.Accounting;
+using Base.Domain.Entities.Accounting;
 using Base.Application.Repositories.Interfaces;
 
 namespace Accounting.Application.Repositories.Interfaces;
@@ -22,4 +22,5 @@ public interface ITransactionHeadRepository : IBaseRepository<TransactionHead>
         string accountHeadTypeId,
         string accountSubHeadTypeId
     );
+    Task<bool> DeleteTransactionHead(string id);
 }

@@ -1,4 +1,4 @@
-﻿using Base.Application.Repositories.Interfaces;
+using Base.Application.Repositories.Interfaces;
 using Base.Domain.Entities.Accounting;
 using Base.Domain.Enums;
 
@@ -18,4 +18,5 @@ public interface IDRRepository : IBaseRepository<FASTransaction>
         VoucherType voucherType
     );
     Task AddOrUpdateDRTransactions(List<FASTransaction> transactions);
+    Task<bool> DeleteDRVoucher(string voucherNo);
 }

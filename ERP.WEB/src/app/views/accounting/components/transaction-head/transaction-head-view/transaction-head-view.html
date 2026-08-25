@@ -1,0 +1,45 @@
+<div class="container-fluid">
+    <app-page-title [title]="isEditMode ? 'Edit Transaction Head' : 'Add Transaction Head'" subTitle="Accounting" />
+
+    <div class="row">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">{{ isEditMode ? 'Update' : 'New' }} Transaction Head</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Head Type</label>
+                        <select class="form-select" [(ngModel)]="item.AccountHeadTypeId" (ngModelChange)="loadSubHeadTypes()">
+                            <option value="">Select head type</option>
+                            @for (headType of headTypes; track headType.id) {
+                                <option [value]="headType.id">{{ headType.name }}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sub Head Type</label>
+                        <select class="form-select" [(ngModel)]="item.AccountSubHeadTypeId">
+                            <option value="">Select sub head type</option>
+                            @for (subHeadType of subHeadTypes; track subHeadType.id) {
+                                <option [value]="subHeadType.id">{{ subHeadType.name }}</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Transaction Head Name</label>
+                        <input type="text" class="form-control" [(ngModel)]="item.TransactionHeadName" placeholder="Enter transaction head name">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input id="transaction-head-active" type="checkbox" class="form-check-input" [(ngModel)]="item.IsActive">
+                        <label for="transaction-head-active" class="form-check-label">Active</label>
+                    </div>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <button type="button" class="btn btn-primary" (click)="save()">{{ isEditMode ? 'Update' : 'Save' }}</button>
+                    <a routerLink="/accounting/transaction-head" class="btn btn-light">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

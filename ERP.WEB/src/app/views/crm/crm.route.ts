@@ -9,6 +9,7 @@ export const CRM_ROUTES: Routes = [
     { path: 'customer-category/view', component: CustomerCategoryView },
     { path: 'customer', component: CustomerList },
     { path: 'customer/new', component: CustomerView },
+    { path: 'customer/add', component: CustomerView },
     { path: 'customer/:id', component: CustomerView },
     { path: 'customer/:id/edit', component: CustomerView },
 ];

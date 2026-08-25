@@ -13,6 +13,7 @@ export const PRODUCTPURCHASE_ROUTES: Routes = [
     { path: 'supplier/view', component: SupplierView },
     { path: 'purchase-order', component: PurchaseOrderList },
     { path: 'purchase-order/new', component: PurchaseOrderView },
+    { path: 'purchase-order/add', component: PurchaseOrderView },
     { path: 'purchase-order/:id', component: PurchaseOrderView },
     { path: 'purchase-order/:id/edit', component: PurchaseOrderView },
 ];

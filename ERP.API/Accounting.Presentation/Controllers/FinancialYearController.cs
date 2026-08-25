@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.FinancialYear;
+using Accounting.Application.Commands.FinancialYear;
 using Accounting.Application.DTOs.Responses;
 using Accounting.Application.Queries.FinancialYear;
 using Base.Application.Attributes;
@@ -49,6 +49,12 @@ public class FinancialYearController(IMediator mediator, IHttpContextAccessor ht
 
     [HttpPut(EndpointRoutes.Action_UpdateFinancialYear)]
     public async Task<ServiceResponse> UpdateFinancialYear(UpdateFinancialYearCommand command)
+    {
+        return await _mediator.Send(command);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteFinancialYear)]
+    public async Task<ServiceResponse> DeleteFinancialYear([FromQuery] DeleteFinancialYearCommand command)
     {
         return await _mediator.Send(command);
     }

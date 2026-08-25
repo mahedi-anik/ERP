@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Accounting.Application.Repositories.Interfaces;
 using Application.DataModel.Context;
 using Base.Application.Extensions;
@@ -108,6 +108,24 @@ public class FinancialYearRepository(
             return financialYearEntity;
         }
         return null;
+    }
+
+    public async Task<bool> DeleteFinancialYear(string id)
+    {
+        var authCtx = _authenticationContextProvider.GetAuthenticationContext();
+        var financialYearEntity = await _applicationDbContext.FinancialYears.FirstOrDefaultAsync(
+            a => a.Id == id
+        );
+        if (financialYearEntity != null)
+        {
+            financialYearEntity.IsActive = false;
+            financialYearEntity.ModifiedDate = DateTime.UtcNow;
+            financialYearEntity.ModifiedBy = authCtx.User?.Id;
+
+            await UpdateAsync(financialYearEntity);
+            return true;
+        }
+        return false;
     }
     #endregion
 }

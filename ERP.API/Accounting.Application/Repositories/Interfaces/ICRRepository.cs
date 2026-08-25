@@ -1,4 +1,4 @@
-﻿using Base.Domain.Entities.Accounting;
+using Base.Domain.Entities.Accounting;
 using Base.Domain.Enums;
 using Base.Application.Repositories.Interfaces;
 
@@ -18,4 +18,5 @@ public interface ICRRepository : IBaseRepository<Voucher>
         string VoucherNo,
         VoucherType voucherType
     );
+    Task<bool> DeleteCRVoucher(string id);
 }

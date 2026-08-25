@@ -11,7 +11,7 @@
                                 placeholder="Search employees...">
                             <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
                         </div>
-                        <a routerLink="/employee/add" class="btn btn-secondary">
+                        <a routerLink="/hrm/employee/add" class="btn btn-secondary">
                             <ng-icon name="tablerPlus" class="fs-lg me-1" /> Add Employee
                         </a>
                     </div>
@@ -88,7 +88,7 @@
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
-                                        <a [routerLink]="['/employee', employee.id, 'edit']"
+                                        <a [routerLink]="['/hrm/employee', employee.id, 'edit']"
                                             class="btn btn-default btn-icon btn-sm">
                                             <ng-icon name="tablerEdit" class="fs-lg" />
                                         </a>

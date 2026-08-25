@@ -13,6 +13,7 @@ export const HRM_ROUTES: Routes = [
     { path: 'designation/view', component: DesignationView },
     { path: 'employee', component: EmployeeList },
     { path: 'employee/new', component: EmployeeView },
+    { path: 'employee/add', component: EmployeeView },
     { path: 'employee/:id', component: EmployeeView },
     { path: 'employee/:id/edit', component: EmployeeView },
 ];

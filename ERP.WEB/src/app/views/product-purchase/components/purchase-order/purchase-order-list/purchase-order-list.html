@@ -11,7 +11,7 @@
                                 placeholder="Search purchase orders...">
                             <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
                         </div>
-                        <a routerLink="/purchase-order/new" class="btn btn-secondary">
+                        <a routerLink="/product-purchase/purchase-order/new" class="btn btn-secondary">
                             <ng-icon name="tablerPlus" class="fs-lg me-1" /> Create Purchase Order
                         </a>
                     </div>
@@ -61,7 +61,7 @@
                                 <td>
                                     <h5 class="m-0 d-flex align-items-center gap-1">
                                         <ng-icon name="tablerPackage" class="fs-lg text-primary"></ng-icon>
-                                        <a [routerLink]="['/purchase-order', purchaseOrder.id]"
+                                        <a [routerLink]="['/product-purchase/purchase-order', purchaseOrder.id]"
                                             class="link-reset fw-semibold">#{{ purchaseOrder.challanNo }}</a>
                                     </h5>
                                 </td>
@@ -101,11 +101,11 @@
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
-                                        <a [routerLink]="['/purchase-order', purchaseOrder.id]"
+                                        <a [routerLink]="['/product-purchase/purchase-order', purchaseOrder.id]"
                                             class="btn btn-default btn-icon btn-sm">
                                             <ng-icon name="tablerEye" class="fs-lg" />
                                         </a>
-                                        <a [routerLink]="['/purchase-order', purchaseOrder.id, 'edit']"
+                                        <a [routerLink]="['/product-purchase/purchase-order', purchaseOrder.id, 'edit']"
                                             class="btn btn-default btn-icon btn-sm">
                                             <ng-icon name="tablerEdit" class="fs-lg" />
                                         </a>

@@ -1,0 +1,81 @@
+<div class="container-fluid">
+    <app-page-title title="Financial Years" subTitle="Accounting" />
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header border-light justify-content-between">
+                    <div class="d-flex gap-2">
+                        <div class="app-search">
+                            <input [(ngModel)]="tableService.searchTerm" type="text" class="form-control"
+                                placeholder="Search financial years...">
+                            <lucide-angular [img]="LucideSearch" class="app-search-icon text-muted" />
+                        </div>
+                        <a routerLink="/accounting/financial-year/new" class="btn btn-secondary">
+                            <ng-icon name="tablerPlus" class="fs-lg me-1" /> Add Financial Year
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-custom table-centered table-hover w-100 mb-0">
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                                <th sortable="sequenceId" (sort)="tableService.setSort($event.column, $event.direction)">SEQ</th>
+                                <th sortable="financialYearName" (sort)="tableService.setSort($event.column, $event.direction)">Financial Year</th>
+                                <th sortable="startDate" (sort)="tableService.setSort($event.column, $event.direction)">Start Date</th>
+                                <th sortable="endDate" (sort)="tableService.setSort($event.column, $event.direction)">End Date</th>
+                                <th sortable="isActive" (sort)="tableService.setSort($event.column, $event.direction)">Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ((total$ | async)! > 0) {
+                            @for (item of records$ | async; track $index) {
+                            <tr>
+                                <td>{{ item.sequenceId }}</td>
+                                <td>
+                                    <h5 class="m-0 d-flex align-items-center gap-1">
+                                        <ng-icon name="tablerCalendar" class="fs-lg text-warning"></ng-icon>
+                                        {{ item.financialYearName }}
+                                    </h5>
+                                </td>
+                                <td>{{ item.startDate | date:'mediumDate' }}</td>
+                                <td>{{ item.endDate | date:'mediumDate' }}</td>
+                                <td>
+                                    <span class="badge badge-label" [class]="item.isActive ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
+                                        {{ item.isActive ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-center gap-1">
+                                        <a [routerLink]="['/accounting/financial-year', item.id, 'edit']" class="btn btn-default btn-icon btn-sm">
+                                            <ng-icon name="tablerEdit" class="fs-lg" />
+                                        </a>
+                                        <button class="btn btn-danger btn-icon btn-sm" (click)="deleteItem(item.id)">
+                                            <ng-icon name="tablerTrash" class="fs-lg" />
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            }
+                            } @else {
+                            <tr class="no-results">
+                                <td colspan="6" class="text-center text-muted py-3">No financial years found.</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer border-0">
+                    @if ((total$ | async)! > 0) {
+                    <app-custom-pagination itemsName="items" [showingRange]="tableService.showingRange"
+                        [collectionSize]="(total$ | async)!" [(page)]="tableService.page"
+                        [pageSize]="tableService.pageSize">
+                    </app-custom-pagination>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

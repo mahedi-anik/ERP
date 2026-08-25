@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.TransactionHead;
+using Accounting.Application.Commands.TransactionHead;
 using Accounting.Application.DTOs.Responses;
 using Accounting.Application.Queries.TransactionHead;
 using Base.Application.Attributes;
@@ -64,6 +64,14 @@ public class TransactionHeadController(IMediator mediator, IHttpContextAccessor 
     )
     {
         return await _mediator.Send(query);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteTransactionHead)]
+    public async Task<ServiceResponse> DeleteTransactionHead(
+        [FromQuery] DeleteTransactionHeadCommand command
+    )
+    {
+        return await _mediator.Send(command);
     }
 
     #endregion

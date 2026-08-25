@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Accounting.Application.Repositories.Interfaces;
 using Application.DataModel.Context;
 using Base.Application.Extensions;
@@ -149,6 +149,25 @@ public class TransactionHeadRepository(
             return transactionHeadEntity;
         }
         return null;
+    }
+
+    public async Task<bool> DeleteTransactionHead(string id)
+    {
+        var authCtx = _authenticationContextProvider.GetAuthenticationContext();
+        var transactionHeadEntity =
+            await _applicationDbContext.TransactionHeads.FirstOrDefaultAsync(a =>
+                a.Id == id
+            );
+        if (transactionHeadEntity != null)
+        {
+            transactionHeadEntity.IsActive = false;
+            transactionHeadEntity.ModifiedDate = DateTime.UtcNow;
+            transactionHeadEntity.ModifiedBy = authCtx.User?.Id;
+
+            await UpdateAsync(transactionHeadEntity);
+            return true;
+        }
+        return false;
     }
 }
     #endregion

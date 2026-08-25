@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using Accounting.Application.Repositories.Interfaces;
 using Application.DataModel.Context;
 using Base.Application.Extensions;
@@ -127,6 +127,25 @@ public class AccountSubHeadTypesRepository(
             return accountSubHeadTypesEntity;
         }
         return null;
+    }
+
+    public async Task<bool> DeleteAccountSubHeadTypes(string id)
+    {
+        var authCtx = _authenticationContextProvider.GetAuthenticationContext();
+        var accountSubHeadTypesEntity =
+            await _applicationDbContext.AccountSubHeadTypes.FirstOrDefaultAsync(a =>
+                a.Id == id
+            );
+        if (accountSubHeadTypesEntity != null)
+        {
+            accountSubHeadTypesEntity.IsActive = false;
+            accountSubHeadTypesEntity.ModifiedDate = DateTime.UtcNow;
+            accountSubHeadTypesEntity.ModifiedBy = authCtx.User?.Id;
+
+            await UpdateAsync(accountSubHeadTypesEntity);
+            return true;
+        }
+        return false;
     }
 
     #endregion

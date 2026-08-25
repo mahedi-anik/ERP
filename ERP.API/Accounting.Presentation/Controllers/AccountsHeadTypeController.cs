@@ -1,4 +1,4 @@
-﻿using Accounting.Application.Commands.AccountsHeadTypes;
+using Accounting.Application.Commands.AccountsHeadTypes;
 using Accounting.Application.DTOs.Responses;
 using Accounting.Application.Queries.AccountsHeadTypes;
 using Base.Application.Attributes;
@@ -56,6 +56,12 @@ public class AccountsHeadTypeController(
 
     [HttpPut(EndpointRoutes.Action_UpdateAccountsHeadType)]
     public async Task<ServiceResponse> UpdateAccountsHeadType(UpdateAccountsHeadTypeCommand command)
+    {
+        return await _mediator.Send(command);
+    }
+
+    [HttpDelete(EndpointRoutes.Action_DeleteAccountsHeadType)]
+    public async Task<ServiceResponse> DeleteAccountsHeadType([FromQuery] DeleteAccountsHeadTypeCommand command)
     {
         return await _mediator.Send(command);
     }

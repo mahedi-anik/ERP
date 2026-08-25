@@ -385,13 +385,13 @@
                     <div class="card card-top-sticky">
                         <div class="card-body">
                             <div class="justify-content-center d-flex flex-column gap-2">
-                                <a [routerLink]="['/purchase-order']" class="btn btn-light">
+                                <a [routerLink]="['/product-purchase/purchase-order']" class="btn btn-light">
                                     <ng-icon name="tablerArrowLeft" class="me-1"></ng-icon>
                                     Back to List
                                 </a>
 
                                 @if (isViewMode) {
-                                <a [routerLink]="['/purchase-order', purchaseOrderForm.get('id')?.value, 'edit']"
+                                <a [routerLink]="['/product-purchase/purchase-order', purchaseOrderForm.get('id')?.value, 'edit']"
                                     class="btn btn-primary">
                                     <ng-icon name="tablerEdit" class="me-1"></ng-icon>
                                     Edit

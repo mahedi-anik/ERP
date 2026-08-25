@@ -140,6 +140,17 @@ export const menuItems: MenuItemType[] = [
         ]
     },
     {
+        label: 'Accounting',
+        icon: LucideChartBar,
+        isCollapsed: true,
+        children: [
+            { label: 'Accounts Head Types', url: '/accounting/accounts-head-type' },
+            { label: 'Accounts Sub Head Types', url: '/accounting/accounts-sub-head-type' },
+            { label: 'Financial Years', url: '/accounting/financial-year' },
+            { label: 'Transaction Heads', url: '/accounting/transaction-head' },
+        ]
+    },
+    {
         label: 'Reports',
         icon: LucideListTree,
         isCollapsed: true,

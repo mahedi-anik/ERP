@@ -1,4 +1,4 @@
-﻿using Base.Domain.Entities.Accounting;
+using Base.Domain.Entities.Accounting;
 using Base.Domain.Enums;
 using Base.Application.Repositories.Interfaces;
 
@@ -18,4 +18,5 @@ public interface IJVRepository : IBaseRepository<FASTransaction>
         VoucherType voucherType
     );
     Task AddOrUpdateJVTransactions(List<FASTransaction> transactions);
+    Task<bool> DeleteJVVoucher(string voucherNo);
 }
